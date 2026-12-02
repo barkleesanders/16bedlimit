@@ -22,7 +22,7 @@ export const RETRIEVED = '2026-08-26';
  * page's visible content changes; leave RETRIEVED alone unless the data
  * itself was re-fetched.
  */
-export const PAGE_UPDATED = '2026-11-23';
+export const PAGE_UPDATED = '2026-12-01';
 
 export interface Sourced<T> {
   value: T;
@@ -944,6 +944,15 @@ export interface Bill {
   introduced: string;
   cosponsors?: string;
   approach: string;
+  /**
+   * 0-100: where the bill's text would land the law, from today's exclusion
+   * (0) to no bed limit at all (100). The site's own approach analysis, NOT a
+   * measurement — see SPECTRUM_NOTE. Drives the marker on the Distance to
+   * Repeal spectrum.
+   */
+  spectrum: number;
+  /** Short form of `approach` for the spectrum marker's sub-label. */
+  spectrumLabel: string;
   effect: string;
   status: string;
   congressUrl: string;
@@ -1001,6 +1010,8 @@ export const BILLS: Bill[] = [
     introduced: '2025-06-17',
     cosponsors: '8 (6 D, 2 R)',
     approach: 'Repeal, with a duty attached',
+    spectrum: 100,
+    spectrumLabel: 'repeal the exclusion outright',
     effect:
       'Strikes the age-bar clause and makes the conforming changes, then adds a new §1902(a)(20)(D) requiring each state to have a plan — and to report on it annually — for increasing outpatient and community-based behavioral health care, crisis call centers, mobile crisis units, coordinated crisis response, and data sharing between physical health, mental health and addiction providers. It is the only one of the nine that pairs a repeal with a community-capacity obligation. Rep. Zoe Lofgren of California joined as a cosponsor on November 18, 2026 (checked against the bill’s Congress.gov cosponsor list on 2026-11-23).',
     status: 'Introduced; referred to committee',
@@ -1016,6 +1027,8 @@ export const BILLS: Bill[] = [
     introduced: '2025-09-18',
     cosponsors: '14 (10 D, 4 R)',
     approach: 'Raise the threshold',
+    spectrum: 54,
+    spectrumLabel: 'raise the line to 36 beds',
     effect:
       'Redefines an institution for mental diseases to exclude facilities of 36 beds or fewer, if they meet certain standards. Facilities up to 36 beds could bill Medicaid.',
     status: 'Introduced; referred to committee',
@@ -1031,6 +1044,8 @@ export const BILLS: Bill[] = [
     district: 'MI-13',
     introduced: '2025-09-30',
     approach: 'Clean repeal',
+    spectrum: 100,
+    spectrumLabel: 'repeal the exclusion outright',
     effect:
       'Strikes the age-bar clause from the concluding language of §1905(a), and strikes “65 years of age or older” and “65 years of age or over” wherever they appear in §1902(a)(20) and (21), §1905(a)(14) and §1919(e)(7)(B)(i)(I). Nothing else.',
     status: 'Introduced; referred to committee',
@@ -1046,6 +1061,8 @@ export const BILLS: Bill[] = [
     introduced: '2025-11-07',
     cosponsors: '3 (2 R, 1 D)',
     approach: 'Let the bar expire',
+    spectrum: 82,
+    spectrumLabel: 'lets the bar expire',
     effect:
       'The most surgical drafting of the nine. It removes the “other than services in an institution for mental diseases” parentheticals from §1905(a)(1), (a)(4)(A) and (a)(15), repeals (a)(14) as spent, and — instead of deleting the age-bar clause — inserts “furnished before January 1, 2027” into it, so the bar expires rather than being struck. The state-plan option for addiction treatment at §1915(l) is given the same end date.',
     status: 'Introduced; referred to committee',
@@ -1060,6 +1077,8 @@ export const BILLS: Bill[] = [
     district: 'NY-15',
     introduced: '2025-12-15',
     approach: 'Full repeal',
+    spectrum: 100,
+    spectrumLabel: 'repeal the exclusion outright',
     effect:
       'Strikes the exclusion from Title XIX entirely, so Medicaid could cover services for eligible patients in an IMD regardless of age, where the facility meets required care and staffing standards.',
     status: 'Introduced; referred to committee',
@@ -1076,6 +1095,8 @@ export const BILLS: Bill[] = [
     introduced: '2026-03-26',
     cosponsors: '1 (1 D)',
     approach: 'Carve out one group',
+    spectrum: 7,
+    spectrumLabel: 'carve out one group',
     effect:
       'The narrowest of the nine, and the only one written for a named group. It leaves the age bar standing and adds an exception to it: a child in foster care placed in a qualified residential treatment program, as that term is defined at §472(k)(4), stays covered. Everyone else the bar reaches is unaffected. Like H.R. 5944 it edits the clause by position rather than by paragraph number — “the matter designated as subdivision (B) following the last numbered paragraph” — which is the drafting that survives the next renumbering of §1905(a).',
     status: 'Introduced; referred to committee',
@@ -1091,6 +1112,8 @@ export const BILLS: Bill[] = [
     introduced: '2026-09-03',
     cosponsors: '5 (5 D)',
     approach: 'Carve out facility types',
+    spectrum: 27,
+    spectrumLabel: 'carve out facility types',
     effect:
       'Leaves the age bar and the bed line standing, and rewrites the definition both turn on instead. Beginning the day after enactment, §1905(i) would provide that an institution for mental diseases does not include four kinds of facility: a clinic certified by the state as a certified community behavioral health clinic for purposes of participating in a demonstration program conducted under section 223(d) of the Protecting Access to Medicare Act of 2014; a community mental health center that meets the criteria specified in section 1913(c) of the Public Health Service Act; a crisis receiving and stabilization facility, a term the bill defines in a new §1905(ll)(1); and a mental health and substance use urgent care facility, defined in §1905(ll)(2) as a facility where a person experiencing a mental or behavioral health crisis may walk in without an appointment to receive crisis assessment services, crisis intervention services, medication, and connection to other appropriate services. The crisis facility definition carries the conditions: the facility is licensed or certified under state law to furnish crisis response services, is available 24 hours a day and 7 days a week, provides at minimum 23 hours of observation and assessment services followed by 48 hours of crisis stabilization services including withdrawal management and 24-hour medical monitoring, does not deny or limit services on the basis of a patient’s ability to pay, place of residence, prior engagement with the criminal justice system, acuity, or intellectual or developmental disability, applies a sliding scale of fees adjusted to ability to pay, accepts referrals from law enforcement officers, emergency medical personnel and family members, and holds its average length of stay under 150 hours. A facility of one of the four kinds is not an IMD at all, whatever its bed count, so the exclusion never reaches the people treated in it. The Secretary owes states guidance within 180 days of enactment and, within one year, a report written with the Attorney General on how far these facilities divert mental health and substance use emergencies from law enforcement, emergency rooms, psychiatric hospitals and jails. It is Goldman’s second bill in this set: the sponsor of H.R. 5462, which would raise the threshold to 36 beds, here leaves the threshold where it is and takes four kinds of facility out of the definition instead. All five cosponsors are Democrats and all five were original; one of them, Rep. Doris Matsui of California, is the sponsor of H.R. 10280, the 9–8–8 Implementation Act of 2026, which the Congressional Research Service records as this bill’s related bill. Read from the introduced text and the bill’s BILLSTATUS record on 2026-11-23.',
     status: 'Introduced; referred to committee',
@@ -1106,6 +1129,8 @@ export const BILLS: Bill[] = [
     introduced: '2026-10-01',
     cosponsors: '2 (2 D)',
     approach: 'Opt in by state plan, capped at 30 days',
+    spectrum: 36,
+    spectrumLabel: 'state opt-in · 30 days',
     effect:
       'Does not move the bed line and does not strike the age bar. Instead it adds a new §1915(m): from quarters beginning on or after January 1, 2027, a state may elect by state plan amendment — no §1115 waiver negotiation — to claim federal payment for an enrolled adult aged 21 to 64 with a mental disorder in the current DSM who is a patient in an IMD, for up to 30 days in a 12-month period for each person. The conditions are the longest in any of the nine bills: the state must hold its non-federal spending on outpatient and community-based services at its fiscal 2023 level, report to the Secretary, use evidence-based placement criteria, and meet transition-of-care duties under which every IMD taking part must meet one of three alternatives for follow-up care at a lower level of clinical intensity: it is itself able to provide that care; it has an established relationship with another facility or provider that is able to provide that care and accepts patients receiving medical assistance under Medicaid, so it can arrange for a discharged patient to receive it there; or it maintains protocols requiring that contact is made with each discharged beneficiary within 72 hours of discharge, to ensure access to and engagement in follow-up care. Contact within 72 hours is the third of those options, not a duty every facility owes on top of the other two. A rule of construction says nothing in it encourages placement in an institution where a community setting would be more appropriate, and it does not displace §1115 demonstrations. Introduced by Bentz with Goldman — the sponsor of H.R. 5462 — as his original cosponsor, so the member who three times proposed raising the threshold is now also on the bill that leaves the threshold where it is and routes around it. Rep. Andrea Salinas of Oregon joined as a cosponsor on November 17, 2026. Read from the introduced text on 2026-10-13; the transition-of-care alternatives were re-read in that text, and the cosponsor list checked against the bill’s BILLSTATUS record, on 2026-11-23.',
     status: 'Introduced; referred to committee',
@@ -1121,6 +1146,8 @@ export const BILLS: Bill[] = [
     introduced: '2026-11-19',
     cosponsors: '3 (2 R, 1 D)',
     approach: 'Carve out 17–32 beds, with patient-rights conditions',
+    spectrum: 45,
+    spectrumLabel: 'carve out 17–32 beds',
     effect:
       'The first Senate bill in this set, and the only one not in the House Committee on Energy and Commerce: it was read twice and referred to the Senate Committee on Finance. It rewrites §1905(i) itself. The definition keeps its shape — a hospital, nursing facility or secure institution of more than 16 beds primarily engaged in care of persons with mental diseases — and gains an exception: such an institution is not an IMD at all if it has fewer than 33 beds (so, 17 to 32 beds) and meets the requirements the bill writes into a new §1905(i)(5). Those requirements are patient-rights conditions, not facility standards of the ordinary kind: state licensing and accreditation; screening of each patient on admission and at least every six months for physical health, mental health and substance use conditions, with capacity to address them on site or by referral; evaluation of each patient reasonably considered for guardianship or conservatorship, with referrals; a written, individualized treatment or service plan for each patient, including discharge criteria, updated at least every six months; the right to refuse a mode or course of treatment, and to refuse an experimental procedure, without informed, voluntary written consent, except as otherwise required or permitted by law, with the same rights for a guardian or conservator; restraint or seclusion only under a court order or a clinician’s order that is necessary for safety, is not coercion, discipline, convenience or retaliation, and is not a standing or as-needed order, with each use documented and recorded in the patient’s record by the end of each shift; a grievance procedure; confidential access to a state-designated patient’s rights advocacy organization and to an attorney; access to telephone, mail and other communication; religious freedom; referral on discharge to other providers; no sanction for a complaint or grievance; and discharge case management sufficient to return patients to their community of choice safely and quickly. The same section defines “secure” (continuously restricting ingress and egress of committed individuals, with a rule that a minor procedural delay is not a continuous restriction) and sets a bed-count rule: facilities may not be consolidated for counting unless they sit on a single contiguous property, share the same nongovernmental operator, and meet any further criteria the Secretary sets. Section 3 then amends §1902(a)(20) and (21): a state whose plan covers patients under 65 in one of these carved-out institutions must run an oversight, monitoring and auditing process that includes unannounced visits and documented staffing models for occupational therapy and case management, must have utilization review entities decide at least every 90 days whether each patient’s continued stay is necessary and appropriate, must designate protection and advocacy entities able to investigate abuse and neglect, and must report annually to the Secretary on how many such patients it served, their lengths of stay in 90-day increments, the number of restraint and seclusion orders (split by court and clinician orders), and how long patients who no longer needed that level of care waited for discharge. All three cosponsors were original, on November 19, 2026: Sen. Todd Young of Indiana and Sen. Bill Cassidy of Louisiana, both Republicans, and Sen. Adam Schiff of California, a Democrat. Read from the introduced text and the bill’s BILLSTATUS record on 2026-12-01; the text itself did not post to GovInfo until that day, although the bill was introduced on November 19, 2026.',
     status: 'Introduced; referred to committee',
@@ -1138,6 +1165,322 @@ export const BILLS: Bill[] = [
  */
 export const BILLS_COMPOSITION =
   'Eight of the nine went to the same place — the House Committee on Energy and Commerce — and none has left it. The ninth, S. 5787, is the set’s first Senate bill: it went to the Senate Committee on Finance, and it has not left there either. Not one of the nine has had a hearing, a markup, a vote or a CBO score. No House bill in the set has a Senate companion — S. 5787 is a Senate vehicle of its own, not a companion to any of them. The sponsorship is bipartisan across the set rather than within each bill: three of the nine are sponsored by Republicans, and four of the nine carry Republican cosponsors. They also disagree with each other about the remedy, which is eight different answers competing for a committee slot.';
+
+/* ------------------------------------------------------------------ *
+ * 7b. THE DISTANCE TO REPEAL — a scorecard, not a forecast
+ *
+ * Added 2026-12-01. The percentage on the page is the sum of the points the
+ * conditions below have earned. Two things in this block are the site's own
+ * editorial judgment and are labeled as such on the page: the POINT WEIGHTS
+ * (REPEAL_RUBRIC) and the SPECTRUM POSITIONS (the `spectrum` field on each
+ * bill in BILLS). Everything else is read from BILLS: which conditions are
+ * earned, which bills earned them, and the sentence naming what is left.
+ * Nothing is hard-coded to 20 — the derivation test feeds a fixture bill set
+ * with an advanced status through the same function and the score moves.
+ * ------------------------------------------------------------------ */
+
+/**
+ * Approaches that, if enacted, would end the exclusion (or let its age bar
+ * lapse). A bill is "repeal-class" when its `approach` is one of these. H.R.
+ * 5944 ("Let the bar expire") is repeal-class by this rule but sits at 82 on
+ * the spectrum rather than 100: its bar lapses on a date instead of being
+ * struck, and it edits the surrounding paragraphs rather than deleting the
+ * exclusion.
+ */
+export const REPEAL_APPROACHES: readonly string[] = [
+  'Clean repeal',
+  'Full repeal',
+  'Repeal, with a duty attached',
+  'Let the bar expire',
+];
+
+/**
+ * How far a bill has travelled, read off its `status` string. Stages are
+ * cumulative: a bill reported out of committee has, by definition, been
+ * through committee. A status this function does not recognize returns
+ * `null` — the data test fails on it, so a new status string from the
+ * nightly bill check forces a human to extend this list instead of being
+ * silently scored as "introduced".
+ */
+export type BillStage = 0 | 1 | 2 | 3 | 4;
+export const BILL_STAGE_LABELS = [
+  'introduced, in committee',
+  'a hearing',
+  'reported out of committee',
+  'passed one chamber',
+  'passed both chambers and signed',
+] as const;
+
+export function billStage(status: string): BillStage | null {
+  if (/^introduced;\s*referred to committee\.?$/i.test(status.trim())) return 0;
+  if (/became public law|signed by (the )?president|enacted/i.test(status)) return 4;
+  if (/passed (the )?(house|senate)|agreed to in (the )?(house|senate)/i.test(status)) return 3;
+  if (/reported|markup|ordered to be reported/i.test(status)) return 2;
+  if (/hearing/i.test(status)) return 1;
+  return null;
+}
+
+export interface RepealCondition {
+  id: string;
+  label: string;
+  /** Point weight — the site's own judgment, stated on the page. */
+  points: number;
+  /** What remains, as phrases for the distance-left sentence. */
+  remaining: readonly string[];
+}
+
+/** Seven conditions; the weights sum to 100. */
+export const REPEAL_RUBRIC: readonly RepealCondition[] = [
+  {
+    id: 'house-bill',
+    label: 'A repeal bill exists in the House',
+    points: 10,
+    remaining: ['a House repeal bill'],
+  },
+  {
+    id: 'senate-bill',
+    label: 'A repeal bill exists in the Senate',
+    points: 10,
+    remaining: ['a Senate repeal bill'],
+  },
+  {
+    id: 'both-parties',
+    label: 'Repeal carries both parties',
+    points: 10,
+    remaining: ['a repeal bill with sponsors from both parties'],
+  },
+  {
+    id: 'hearing',
+    label: 'A repeal bill gets a hearing',
+    points: 15,
+    remaining: ['a hearing'],
+  },
+  {
+    id: 'reported',
+    label: 'Reported out of committee',
+    points: 15,
+    remaining: ['a markup'],
+  },
+  {
+    id: 'one-chamber',
+    label: 'Passes one chamber',
+    points: 20,
+    remaining: ['a floor vote'],
+  },
+  {
+    id: 'signed',
+    label: 'Passes both chambers and is signed',
+    points: 20,
+    remaining: ['a second floor vote', 'a signature'],
+  },
+];
+
+export interface ScoredCondition extends RepealCondition {
+  earned: boolean;
+  /** Points actually earned: `points` or 0. */
+  got: number;
+  /** One line of evidence, generated from the bills; empty when there is none to cite. */
+  detail: string;
+}
+
+export interface RepealScore {
+  conditions: ScoredCondition[];
+  score: number;
+  max: number;
+  /** The unearned conditions as one sentence fragment, e.g. "a hearing, a markup, …". */
+  distanceLeft: string;
+}
+
+/** Cosponsor party counts from a string like "8 (6 D, 2 R)"; null when absent. */
+function cosponsorParties(b: Bill): { D: number; R: number } | null {
+  if (!b.cosponsors) return null;
+  const out = { D: 0, R: 0 };
+  for (const m of b.cosponsors.matchAll(/(\d+)\s*([DR])\b/g)) {
+    out[m[2] as 'D' | 'R'] += Number(m[1]);
+  }
+  return out;
+}
+
+/** "a, b, and c" — with the two floor votes collapsed into the mockup's "two floor votes". */
+function joinDistance(phrases: string[]): string {
+  const list = phrases.slice();
+  const i = list.indexOf('a floor vote');
+  const j = list.indexOf('a second floor vote');
+  if (i !== -1 && j !== -1) {
+    list.splice(j, 1);
+    list[i] = 'two floor votes';
+  }
+  if (list.length <= 1) return list.join('');
+  if (list.length === 2) return `${list[0]} and ${list[1]}`;
+  return `${list.slice(0, -1).join(', ')}, and ${list[list.length - 1]}`;
+}
+
+/**
+ * Score a bill set against the rubric. Pure: pass any bill array. `bills`
+ * defaults to the live BILLS.
+ *
+ * Reading rules (each is a choice the data supports, none is inferred):
+ *  - repeal-class = `approach` in REPEAL_APPROACHES;
+ *  - chamber = bill-number prefix ("S." is the Senate, "H.R." the House);
+ *  - both parties = a repeal-class bill whose cosponsors string names both
+ *    D and R — the cosponsors, not the sponsor, since the sponsor's party
+ *    is one party by definition;
+ *  - hearing / reported / one chamber / signed = a repeal-class bill whose
+ *    `status` has reached that stage (stages are cumulative, see billStage).
+ *    "Signed" is one bill reaching stage 4; the two-chambers part is implied
+ *    by a bill becoming law.
+ */
+export function computeRepealScore(
+  bills: readonly Bill[] = BILLS,
+  rubric: readonly RepealCondition[] = REPEAL_RUBRIC,
+): RepealScore {
+  const repeal = bills.filter((b) => REPEAL_APPROACHES.includes(b.approach));
+  const nums = (list: readonly Bill[]) => list.map((b) => b.number).join(' · ');
+  const reached = (stage: BillStage) => repeal.filter((b) => (billStage(b.status) ?? 0) >= stage);
+  const house = repeal.filter((b) => b.number.startsWith('H.R.'));
+  const senate = repeal.filter((b) => b.number.startsWith('S.'));
+  const bipartisan = repeal.filter((b) => {
+    const c = cosponsorParties(b);
+    return c !== null && c.D > 0 && c.R > 0;
+  });
+
+  const verdict = (id: string): { earned: boolean; detail: string } => {
+    switch (id) {
+      case 'house-bill':
+        return { earned: house.length > 0, detail: nums(house) };
+      case 'senate-bill': {
+        if (senate.length > 0) return { earned: true, detail: nums(senate) };
+        const other = bills.filter((b) => b.number.startsWith('S.'));
+        if (other.length === 0) return { earned: false, detail: '' };
+        const kind = other.every((b) => /^carve out/i.test(b.approach))
+          ? 'a carve-out, not a repeal'
+          : 'not a repeal';
+        return {
+          earned: false,
+          detail: `${other.map((b) => b.number).join(' · ')} ${other.length > 1 ? 'are' : 'is'} ${kind}`,
+        };
+      }
+      case 'both-parties':
+        return {
+          earned: bipartisan.length > 0,
+          detail: bipartisan
+            .map((b) => {
+              const c = cosponsorParties(b);
+              return `${b.number}: ${c?.D} D + ${c?.R} R cosponsors`;
+            })
+            .join(' · '),
+        };
+      case 'hearing':
+        return { earned: reached(1).length > 0, detail: nums(reached(1)) };
+      case 'reported':
+        return { earned: reached(2).length > 0, detail: nums(reached(2)) };
+      case 'one-chamber':
+        return { earned: reached(3).length > 0, detail: nums(reached(3)) };
+      case 'signed':
+        return { earned: reached(4).length > 0, detail: nums(reached(4)) };
+      default:
+        throw new Error(`REPEAL_RUBRIC has a condition with no derivation: ${id}`);
+    }
+  };
+
+  const conditions = rubric.map((c) => {
+    const v = verdict(c.id);
+    return { ...c, earned: v.earned, got: v.earned ? c.points : 0, detail: v.detail };
+  });
+  const score = conditions.reduce((n, c) => n + c.got, 0);
+  const max = conditions.reduce((n, c) => n + c.points, 0);
+  const left = conditions.filter((c) => !c.earned).flatMap((c) => [...c.remaining]);
+  return { conditions, score, max, distanceLeft: joinDistance(left) };
+}
+
+/** True once a bill's status has moved past "Introduced; referred to committee". */
+export function billAdvanced(b: Bill): boolean {
+  return (billStage(b.status) ?? 0) > 0;
+}
+
+export const SPECTRUM_NOTE =
+  'The percentage scores the road, not the odds: every point is a fact Congress has or hasn’t produced yet, re-scored nightly. The point weights, and where each marker sits — where its text would land the law — are the site’s own approach analysis, not measurements. A marker fills only when its bill’s status moves.';
+('The percentage scores the road, not the odds: every point is a fact Congress has or hasn’t produced yet, re-scored nightly. A marker’s position is where its text would land the law — the site’s approach analysis, not a measurement. A marker fills only when its bill’s status moves.');
+
+/* ------------------------------------------------------------------ *
+ * 7c. THE LAW, MOVING — dated events only
+ *
+ * Seeded 2026-12-01 from events already sourced elsewhere on this page: the
+ * 1965 and 1988 entries of the history timeline, the 2015-2020 waiver / 15-day
+ * / 30-day entries of the same, and the bills' own introduction dates.
+ * Ticks are spaced evenly in order, not to scale — the compressed
+ * workaround-years tick makes a true time axis unreadable.
+ *
+ * >>> APPEND POINT FOR THE NIGHTLY BILL CHECK <<<
+ * When the nightly check finds a verified event (a bill added, a hearing, a
+ * markup, a vote), add one entry at the END of this array, dated, with the
+ * source that shows it. Keep the array in date order (a test enforces it).
+ * ------------------------------------------------------------------ */
+
+export interface TimelineEvent {
+  /** ISO date, or just a year for events known only to the year. Sorts lexicographically. */
+  date: string;
+  /** Display override for a span, e.g. "2015–2020". */
+  dateLabel?: string;
+  label: string;
+  /** enacted = Congress/CMS did it; live = a bill moving now. */
+  kind: 'enacted' | 'live';
+  source: string;
+}
+
+export const TIMELINE_EVENTS: TimelineEvent[] = [
+  {
+    date: '1965',
+    label: 'Medicaid inherits the exclusion',
+    kind: 'enacted',
+    source: 'https://www.govinfo.gov/content/pkg/STATUTE-79/pdf/STATUTE-79-Pg286.pdf',
+  },
+  {
+    date: '1988',
+    label: 'The statute draws the line at 16 beds',
+    kind: 'enacted',
+    source: 'https://www.govinfo.gov/content/pkg/STATUTE-102/pdf/STATUTE-102-Pg683.pdf',
+  },
+  {
+    date: '2015',
+    dateLabel: '2015–2020',
+    label: 'The workaround years: waivers, the 15-day rule, a 30-day option',
+    kind: 'enacted',
+    source: 'https://www.congress.gov/crs-product/IF10222',
+  },
+  {
+    date: '2025-06-17',
+    label: 'H.R. 4022 — first of the nine — introduced',
+    kind: 'live',
+    source: 'https://www.congress.gov/bill/119th-congress/house-bill/4022',
+  },
+  {
+    date: '2026-11-19',
+    label: 'S. 5787 — the first Senate bill',
+    kind: 'live',
+    source: 'https://www.congress.gov/bill/119th-congress/senate-bill/5787',
+  },
+  {
+    date: '2026-12-01',
+    label: 'Nine bills live; three at full repeal',
+    kind: 'live',
+    source: 'https://www.congress.gov/bill/119th-congress/senate-bill/5787',
+  },
+];
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "2025-06-17" -> "Jun 17, 2025"; anything else is returned as is. No Date object: no timezone to slip. */
+export function formatIsoDate(date: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!m) return date;
+  return `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
+}
+
+/** The label a timeline tick shows: the span override if there is one, else the formatted date. */
+export function formatEventDate(e: TimelineEvent): string {
+  return e.dateLabel ?? formatIsoDate(e.date);
+}
 
 /* ------------------------------------------------------------------ *
  * 6b. THE OTHER LIMIT — MEDICARE'S 190 DAYS

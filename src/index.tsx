@@ -71,6 +71,7 @@ import {
   WHY_SIXTEEN,
   WORK_REQUIREMENTS,
 } from './data';
+import { DistancePanels } from './distance';
 import { FRESHNESS_KEY, type FreshnessReport, runFreshnessCheck } from './freshness';
 import { OG_HEIGHT, OG_WIDTH, ogPng } from './og-image';
 import { CSS } from './styles';
@@ -978,6 +979,8 @@ app.get('/', (c) => {
                 .
               </p>
             </div>
+
+            <DistancePanels />
 
             <div class="readout">
               <div class="readout__hd">

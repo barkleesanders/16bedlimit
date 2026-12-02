@@ -6,12 +6,17 @@ import {
   BILL_COMMITTEE,
   BILLS,
   BILLS_COMPOSITION,
+  type Bill,
+  billAdvanced,
+  billStage,
   buildKnowledgeBase,
   CBO_OPTIONS,
   CONSEQUENCES,
+  computeRepealScore,
   EXECUTIVE_ORDER,
   FIX,
   FUNDING_ROUTES,
+  formatIsoDate,
   HOSPITAL_SIZE,
   JAIL_SERIES,
   LINEAGE,
@@ -20,6 +25,7 @@ import {
   NUMBER_CHAIN,
   OBJECTION,
   OBJECTION_ANSWER,
+  PAGE_UPDATED,
   PARTY_VERDICT,
   PREFERRED_REFORM,
   PREVALENCE,
@@ -30,7 +36,10 @@ import {
   RECORD_UNIDENTIFIED,
   RECORD_UNKNOWNS,
   REENTRY,
+  REPEAL_APPROACHES,
+  REPEAL_RUBRIC,
   REPORT,
+  RETRIEVED,
   ROLL_CALLS,
   SMI_APPROVED,
   SMI_PENDING,
@@ -41,6 +50,7 @@ import {
   SUPPORT_DRAFTS,
   systemPrompt,
   TIMELINE,
+  TIMELINE_EVENTS,
   WHY_SIXTEEN,
   WORK_REQUIREMENTS,
 } from './data';
@@ -975,5 +985,206 @@ describe('the reentry and work-requirement sections', () => {
   it('no longer says the page does not cover these topics', () => {
     for (const x of SOURCES) expect(x.used).not.toContain('does not yet cover');
     expect(buildKnowledgeBase()).toContain('Section 1115 reentry waivers');
+  });
+});
+
+/* ------------------------------------------------------------------ *
+ * THE DISTANCE TO REPEAL — a scorecard derived from BILLS
+ * ------------------------------------------------------------------ */
+
+describe('the distance-to-repeal rubric', () => {
+  /** A copy of BILLS with some entries altered; never mutates the real data. */
+  function withBills(patch: Record<string, Partial<Bill>>, extra: Bill[] = []): Bill[] {
+    return [...BILLS.map((b) => ({ ...b, ...(patch[b.number] ?? {}) })), ...extra];
+  }
+  const earned = (bills: readonly Bill[]) =>
+    computeRepealScore(bills)
+      .conditions.filter((c) => c.earned)
+      .map((c) => c.id);
+
+  it('has seven conditions whose point weights sum to 100', () => {
+    expect(REPEAL_RUBRIC).toHaveLength(7);
+    expect(new Set(REPEAL_RUBRIC.map((c) => c.id)).size).toBe(7);
+    expect(REPEAL_RUBRIC.reduce((n, c) => n + c.points, 0)).toBe(100);
+    // Weights as the owner approved them, in order.
+    expect(REPEAL_RUBRIC.map((c) => c.points)).toEqual([10, 10, 10, 15, 15, 20, 20]);
+  });
+
+  it('scores 20 today, from the House bill and the bipartisan cosponsors', () => {
+    const r = computeRepealScore();
+    expect(r.score).toBe(20);
+    expect(r.max).toBe(100);
+    expect(earned(BILLS)).toEqual(['house-bill', 'both-parties']);
+    expect(r.distanceLeft).toBe(
+      'a Senate repeal bill, a hearing, a markup, two floor votes, and a signature',
+    );
+    // S. 5787 is the only Senate bill, and it is a carve-out: the row says so.
+    const senate = must(
+      r.conditions.find((c) => c.id === 'senate-bill'),
+      'the senate-bill condition',
+    );
+    expect(senate.earned).toBe(false);
+    expect(senate.detail).toBe('S. 5787 is a carve-out, not a repeal');
+    // The bipartisan row cites H.R. 4022's actual split, read from the data.
+    const both = must(
+      r.conditions.find((c) => c.id === 'both-parties'),
+      'the both-parties condition',
+    );
+    expect(both.detail).toContain('H.R. 4022: 6 D + 2 R cosponsors');
+  });
+
+  it('recognizes every status string the bills carry, so a new one cannot score as "introduced" by accident', () => {
+    for (const b of BILLS) expect(billStage(b.status), b.number).not.toBeNull();
+    expect(billStage('Something the rubric has never seen')).toBeNull();
+  });
+
+  it('maps statuses to stages cumulatively', () => {
+    expect(billStage('Introduced; referred to committee')).toBe(0);
+    expect(billStage('Hearing held by the Subcommittee on Health')).toBe(1);
+    expect(billStage('Ordered to be reported by the Committee on Energy and Commerce')).toBe(2);
+    expect(billStage('Passed the House')).toBe(3);
+    expect(billStage('Became Public Law')).toBe(4);
+    for (const b of BILLS) expect(billAdvanced(b), b.number).toBe(false);
+    expect(billAdvanced({ ...BILLS[0], status: 'Passed the House' } as Bill)).toBe(true);
+  });
+
+  it('is derived, not hard-coded: advancing a repeal bill moves the score', () => {
+    const at = (status: string) => computeRepealScore(withBills({ 'H.R. 4022': { status } }));
+    expect(at('Introduced; referred to committee').score).toBe(20);
+    // A hearing earns the hearing row only.
+    expect(at('Hearing held by the Subcommittee on Health').score).toBe(35);
+    // Stages are cumulative: a bill reported out has been through a hearing.
+    expect(at('Ordered to be reported').score).toBe(50);
+    expect(at('Passed the House').score).toBe(70);
+    expect(at('Became Public Law').score).toBe(90);
+    // The Senate row is the only thing standing between that and 100.
+    expect(at('Became Public Law').distanceLeft).toBe('a Senate repeal bill');
+  });
+
+  it('earns the Senate row from a Senate repeal bill, by number prefix', () => {
+    const senateRepeal: Bill = {
+      ...(BILLS[0] as Bill),
+      number: 'S. 9999',
+      slug: 's9999',
+      approach: 'Full repeal',
+      cosponsors: undefined,
+    };
+    const r = computeRepealScore(withBills({}, [senateRepeal]));
+    expect(r.score).toBe(30);
+    expect(earned([...BILLS, senateRepeal])).toContain('senate-bill');
+  });
+
+  it('only counts repeal-class bills: a carve-out that advances earns nothing', () => {
+    const r = computeRepealScore(
+      withBills({
+        'H.R. 8095': { status: 'Passed the House' },
+        'S. 5787': { status: 'Became Public Law' },
+      }),
+    );
+    expect(r.score).toBe(20);
+  });
+
+  it('drops the both-parties row when no repeal bill names both parties', () => {
+    const r = computeRepealScore(
+      withBills({
+        'H.R. 4022': { cosponsors: '8 (8 D)' },
+        'H.R. 5944': { cosponsors: '3 (3 R)' },
+      }),
+    );
+    expect(r.score).toBe(10);
+    expect(earned(withBills({}))).toContain('both-parties');
+  });
+
+  it('scores an empty bill set at zero without throwing', () => {
+    const r = computeRepealScore([]);
+    expect(r.score).toBe(0);
+    expect(r.distanceLeft).toContain('a Senate repeal bill');
+  });
+
+  it('gives every Medicaid bill a spectrum position in [0, 100]', () => {
+    for (const b of BILLS) {
+      expect(Number.isInteger(b.spectrum), b.number).toBe(true);
+      expect(b.spectrum, b.number).toBeGreaterThanOrEqual(0);
+      expect(b.spectrum, b.number).toBeLessThanOrEqual(100);
+      expect(b.spectrumLabel.length, b.number).toBeGreaterThan(3);
+    }
+    // The positions the owner approved (the site's own analysis, not measured).
+    expect(Object.fromEntries(BILLS.map((b) => [b.number, b.spectrum]))).toEqual({
+      'H.R. 4022': 100,
+      'H.R. 5462': 54,
+      'H.R. 5662': 100,
+      'H.R. 5944': 82,
+      'H.R. 6727': 100,
+      'H.R. 8095': 7,
+      'H.R. 10270': 27,
+      'H.R. 10647': 36,
+      'S. 5787': 45,
+    });
+  });
+
+  it('puts the bills that strike the exclusion outright at 100, and every other bill short of it', () => {
+    const outright = ['Clean repeal', 'Full repeal', 'Repeal, with a duty attached'];
+    for (const a of outright) expect(REPEAL_APPROACHES).toContain(a);
+    for (const b of BILLS) {
+      if (outright.includes(b.approach)) expect(b.spectrum, b.number).toBe(100);
+      else expect(b.spectrum, b.number).toBeLessThan(100);
+    }
+    // H.R. 5944 is repeal-class (the bar lapses) but not outright: it sits at 82.
+    const lapse = must(
+      BILLS.find((b) => b.approach === 'Let the bar expire'),
+      'the lapsing bill',
+    );
+    expect(REPEAL_APPROACHES).toContain(lapse.approach);
+    expect(lapse.spectrum).toBe(82);
+  });
+
+  it('keeps single markers far enough apart to label (9 points or more)', () => {
+    const xs = BILLS.filter((b) => b.spectrum < 100)
+      .map((b) => b.spectrum)
+      .sort((a, b) => a - b);
+    for (let i = 1; i < xs.length; i++) {
+      expect((xs[i] as number) - (xs[i - 1] as number)).toBeGreaterThanOrEqual(9);
+    }
+  });
+});
+
+describe('the law, moving — timeline events', () => {
+  it('is in date order, oldest first', () => {
+    const dates = TIMELINE_EVENTS.map((e) => e.date);
+    expect([...dates].sort()).toEqual(dates);
+    expect(TIMELINE_EVENTS.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('carries a kind and a source URL on every event', () => {
+    for (const e of TIMELINE_EVENTS) {
+      expect(['enacted', 'live'], e.date).toContain(e.kind);
+      expect(e.source, e.date).toMatch(/^https:\/\//);
+      expect(e.label.length, e.date).toBeGreaterThan(10);
+      expect(e.date, e.date).toMatch(/^\d{4}(-\d{2}-\d{2})?$/);
+    }
+  });
+
+  it('formats dates without a timezone shift', () => {
+    expect(formatIsoDate('2025-06-17')).toBe('Jun 17, 2025');
+    expect(formatIsoDate('2026-12-01')).toBe('Dec 1, 2026');
+    expect(formatIsoDate('1965')).toBe('1965');
+  });
+
+  it('records the bills’ own introduction dates', () => {
+    const intro = (n: string) =>
+      must(
+        BILLS.find((b) => b.number === n),
+        n,
+      ).introduced;
+    const has = (d: string) => TIMELINE_EVENTS.some((e) => e.date === d);
+    expect(has(intro('H.R. 4022'))).toBe(true);
+    expect(has(intro('S. 5787'))).toBe(true);
+  });
+});
+
+describe('the page date', () => {
+  it('moved with the new panels, and the data date did not', () => {
+    expect(PAGE_UPDATED).toBe('2026-12-01');
+    expect(RETRIEVED).toBe('2026-08-26');
   });
 });
