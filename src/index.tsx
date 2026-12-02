@@ -1624,12 +1624,14 @@ app.get('/', (c) => {
           <section id="bills">
             <div class="wrap">
               <span class="sec__idx">06 — What is moving in Congress</span>
-              <h2>Eight bills, seven different answers</h2>
+              <h2>Nine bills, eight different answers</h2>
               <p class="lede">
-                All eight are in the 119th Congress. All eight are in committee. They disagree about
-                whether to move the line, erase it, let it expire, erase it and require something in
-                its place, leave it standing and let states opt around it, or leave it standing and
-                carve whole kinds of facility out of the definition it turns on.
+                All nine are in the 119th Congress. All nine are in committee — eight in the House,
+                one in the Senate. They disagree about whether to move the line, erase it, let it
+                expire, erase it and require something in its place, leave it standing and let
+                states opt around it, leave it standing and carve whole kinds of facility out of the
+                definition it turns on, or carve a band of mid-size facilities out of that
+                definition and attach patient-rights conditions to them.
               </p>
               <div class="bills">
                 {BILLS.map((b) => (

@@ -646,22 +646,25 @@ describe('executive order 14321', () => {
 });
 
 describe('the bills table', () => {
-  it('carries all eight bills, each identified uniquely', () => {
-    expect(BILLS).toHaveLength(8);
-    expect(new Set(BILLS.map((b) => b.number)).size).toBe(8);
-    expect(new Set(BILLS.map((b) => b.slug)).size).toBe(8);
+  it('carries all nine bills, each identified uniquely', () => {
+    expect(BILLS).toHaveLength(9);
+    expect(new Set(BILLS.map((b) => b.number)).size).toBe(9);
+    expect(new Set(BILLS.map((b) => b.slug)).size).toBe(9);
     for (const b of BILLS) {
-      expect(b.number, b.slug).toMatch(/^H\.R\. \d+$/);
-      expect(b.slug).toMatch(/^hr\d+$/);
+      expect(b.number, b.slug).toMatch(/^(H\.R\.|S\.) \d+$/);
+      expect(b.slug).toMatch(/^(hr|s)\d+$/);
       // The slug and the number must agree, or a link points at another bill.
-      expect(`hr${b.number.replace('H.R. ', '')}`).toBe(b.slug);
+      const prefix = b.number.startsWith('S.') ? 's' : 'hr';
+      expect(`${prefix}${b.number.replace(/^(H\.R\.|S\.) /, '')}`).toBe(b.slug);
     }
   });
 
   it('names a party and a district for every sponsor', () => {
     for (const b of BILLS) {
       expect(b.party, b.number).toMatch(/^[DRI]$/);
-      expect(b.district, b.number).toMatch(/^[A-Z]{2}-\d{1,2}$/);
+      // House sponsors carry a district (CA-24); a senator carries only
+      // the state (CA) — S. 5787 is the set's first Senate bill.
+      expect(b.district, b.number).toMatch(/^[A-Z]{2}(-\d{1,2})?$/);
       expect(b.sponsor.length, b.number).toBeGreaterThan(3);
     }
   });
@@ -674,10 +677,11 @@ describe('the bills table', () => {
 
   it('links each bill to its own congress.gov record', () => {
     for (const b of BILLS) {
-      const n = b.number.replace('H.R. ', '');
-      expect(b.congressUrl).toBe(`https://www.congress.gov/bill/119th-congress/house-bill/${n}`);
+      const n = b.number.replace(/^(H\.R\.|S\.) /, '');
+      const chamber = b.number.startsWith('S.') ? 'senate-bill' : 'house-bill';
+      expect(b.congressUrl).toBe(`https://www.congress.gov/bill/119th-congress/${chamber}/${n}`);
     }
-    expect(new Set(BILLS.map((b) => b.congressUrl)).size).toBe(8);
+    expect(new Set(BILLS.map((b) => b.congressUrl)).size).toBe(9);
   });
 
   it('states H.R. 10647’s 72-hour contact duty as one of three alternatives, not a universal one', () => {
@@ -729,7 +733,30 @@ describe('the bills table', () => {
     // Medicaid count only — never the Medicare one.
     expect(BILLS.filter((x) => x.sponsor === 'Dan Goldman')).toHaveLength(2);
     expect(MEDICARE_LIMIT.bills.map((x) => x.number)).not.toContain('H.R. 10270');
-    expect(BILLS_COMPOSITION).toContain('All eight went to the same place');
+    expect(BILLS_COMPOSITION).toContain('Eight of the nine went to the same place');
+  });
+
+  it('adds S. 5787, the first Senate bill, from its introduced text', () => {
+    // S. 5787 (MIND Act) was introduced 2026-11-19 by Padilla with Young,
+    // Schiff and Cassidy as original cosponsors, and referred to Senate
+    // Finance. Its GovInfo text did not post until 2026-12-01 — the bill
+    // is added from BILLS-119s5787is and BILLSTATUS-119s5787 read that day,
+    // not from the November BILLSTATUS record alone.
+    const b = BILLS.find((x) => x.number === 'S. 5787');
+    expect(b).toBeDefined();
+    expect(b?.title).toContain('Medicaid Inclusion and Non-Discrimination Act');
+    expect(b?.sponsor).toBe('Alex Padilla');
+    expect(b?.party).toBe('D');
+    expect(b?.district).toBe('CA');
+    expect(b?.introduced).toBe('2026-11-19');
+    expect(b?.cosponsors).toBe('3 (2 R, 1 D)');
+    expect(b?.effect).toContain('17 to 32 beds');
+    expect(b?.effect).toContain('Senate Committee on Finance');
+    expect(b?.effect.toLowerCase()).toContain('restraint or seclusion');
+    expect(b?.effect).toContain('90 days');
+    expect(b?.status).toContain('Introduced');
+    expect(BILLS_COMPOSITION).toContain('Senate Committee on Finance');
+    expect(BILLS_COMPOSITION).not.toContain('Senate has no vehicle');
   });
 
   it('records the bipartisan sponsors the set actually has', () => {
@@ -740,7 +767,7 @@ describe('the bills table', () => {
     expect(rep.map((b) => b.number).sort()).toEqual(['H.R. 10647', 'H.R. 5944', 'H.R. 8095']);
     expect(BILLS_COMPOSITION).toContain('Energy and Commerce');
     // Referred to the COMMITTEE — no subcommittee referral is recorded for
-    // any of the eight, checked against BILLSTATUS with a positive control.
+    // any of the nine, checked against BILLSTATUS with a positive control.
     expect(BILLS_COMPOSITION.toLowerCase()).not.toContain('subcommittee');
   });
 });
@@ -765,7 +792,7 @@ describe('the Medicare 190-day limit section', () => {
 
   it('does not describe H.R. 10876 as merely a cap repeal', () => {
     // H.R. 10876 is a second House repeal of the 190-day limit, but it is
-    // a separate bill from the eight Medicaid bills and a wider one: it
+    // a separate bill from the nine Medicaid bills and a wider one: it
     // also removes the standardized admission-and-discharge assessment
     // requirement and the public quality-reporting requirement.
     const b = MEDICARE_LIMIT.bills.find((x) => x.number === 'H.R. 10876');
@@ -777,9 +804,13 @@ describe('the Medicare 190-day limit section', () => {
     expect(b?.effect.toLowerCase()).toContain('standardized patient assessment');
     expect(b?.effect.toLowerCase()).toContain('made public');
     expect(b?.effect).toContain('not counted among them');
+    // Its first cosponsor, Reschenthaler, joined 2026-11-30, read from
+    // BILLSTATUS on 2026-12-01.
+    expect(b?.effect).toContain('Reschenthaler');
+    expect(b?.effect).toContain('November 30, 2026');
     // And it must not leak into the Medicaid count.
     expect(BILLS.map((x) => x.number)).not.toContain('H.R. 10876');
-    expect(BILLS).toHaveLength(8);
+    expect(BILLS).toHaveLength(9);
   });
 });
 

@@ -965,6 +965,14 @@ export interface Bill {
  * closed, and the October pass missed it as well. It surfaced in the
  * nightly bill check of 2026-11-23, and the owner approved adding it the
  * same day.
+ * The ninth, S. 5787, was added on 2026-12-01 and read from its introduced
+ * text (GovInfo BILLS-119s5787is) and its BILLSTATUS record. It was
+ * introduced in the Senate on 2026-11-19, but its introduced text did not
+ * post to GovInfo until 2026-12-01 — the nightly checks of 2026-11-24
+ * through 2026-11-30 found the BILLSTATUS record and no text, and a bill
+ * is not added here until its text can be read. It is the first Senate
+ * bill in this set, and the first not to go to Energy and Commerce: it
+ * was read twice and referred to the Senate Committee on Finance.
  * Every one has exactly three recorded actions — introduced, introduced,
  * referred — and none has moved since. congress.gov refuses automated
  * requests, so the status here comes from GovInfo, which is the same Library
@@ -994,7 +1002,7 @@ export const BILLS: Bill[] = [
     cosponsors: '8 (6 D, 2 R)',
     approach: 'Repeal, with a duty attached',
     effect:
-      'Strikes the age-bar clause and makes the conforming changes, then adds a new §1902(a)(20)(D) requiring each state to have a plan — and to report on it annually — for increasing outpatient and community-based behavioral health care, crisis call centers, mobile crisis units, coordinated crisis response, and data sharing between physical health, mental health and addiction providers. It is the only one of the eight that pairs a repeal with a community-capacity obligation. Rep. Zoe Lofgren of California joined as a cosponsor on November 18, 2026 (checked against the bill’s Congress.gov cosponsor list on 2026-11-23).',
+      'Strikes the age-bar clause and makes the conforming changes, then adds a new §1902(a)(20)(D) requiring each state to have a plan — and to report on it annually — for increasing outpatient and community-based behavioral health care, crisis call centers, mobile crisis units, coordinated crisis response, and data sharing between physical health, mental health and addiction providers. It is the only one of the nine that pairs a repeal with a community-capacity obligation. Rep. Zoe Lofgren of California joined as a cosponsor on November 18, 2026 (checked against the bill’s Congress.gov cosponsor list on 2026-11-23).',
     status: 'Introduced; referred to committee',
     congressUrl: 'https://www.congress.gov/bill/119th-congress/house-bill/4022',
   },
@@ -1039,7 +1047,7 @@ export const BILLS: Bill[] = [
     cosponsors: '3 (2 R, 1 D)',
     approach: 'Let the bar expire',
     effect:
-      'The most surgical drafting of the eight. It removes the “other than services in an institution for mental diseases” parentheticals from §1905(a)(1), (a)(4)(A) and (a)(15), repeals (a)(14) as spent, and — instead of deleting the age-bar clause — inserts “furnished before January 1, 2027” into it, so the bar expires rather than being struck. The state-plan option for addiction treatment at §1915(l) is given the same end date.',
+      'The most surgical drafting of the nine. It removes the “other than services in an institution for mental diseases” parentheticals from §1905(a)(1), (a)(4)(A) and (a)(15), repeals (a)(14) as spent, and — instead of deleting the age-bar clause — inserts “furnished before January 1, 2027” into it, so the bar expires rather than being struck. The state-plan option for addiction treatment at §1915(l) is given the same end date.',
     status: 'Introduced; referred to committee',
     congressUrl: 'https://www.congress.gov/bill/119th-congress/house-bill/5944',
   },
@@ -1069,7 +1077,7 @@ export const BILLS: Bill[] = [
     cosponsors: '1 (1 D)',
     approach: 'Carve out one group',
     effect:
-      'The narrowest of the eight, and the only one written for a named group. It leaves the age bar standing and adds an exception to it: a child in foster care placed in a qualified residential treatment program, as that term is defined at §472(k)(4), stays covered. Everyone else the bar reaches is unaffected. Like H.R. 5944 it edits the clause by position rather than by paragraph number — “the matter designated as subdivision (B) following the last numbered paragraph” — which is the drafting that survives the next renumbering of §1905(a).',
+      'The narrowest of the nine, and the only one written for a named group. It leaves the age bar standing and adds an exception to it: a child in foster care placed in a qualified residential treatment program, as that term is defined at §472(k)(4), stays covered. Everyone else the bar reaches is unaffected. Like H.R. 5944 it edits the clause by position rather than by paragraph number — “the matter designated as subdivision (B) following the last numbered paragraph” — which is the drafting that survives the next renumbering of §1905(a).',
     status: 'Introduced; referred to committee',
     congressUrl: 'https://www.congress.gov/bill/119th-congress/house-bill/8095',
   },
@@ -1099,21 +1107,37 @@ export const BILLS: Bill[] = [
     cosponsors: '2 (2 D)',
     approach: 'Opt in by state plan, capped at 30 days',
     effect:
-      'Does not move the bed line and does not strike the age bar. Instead it adds a new §1915(m): from quarters beginning on or after January 1, 2027, a state may elect by state plan amendment — no §1115 waiver negotiation — to claim federal payment for an enrolled adult aged 21 to 64 with a mental disorder in the current DSM who is a patient in an IMD, for up to 30 days in a 12-month period for each person. The conditions are the longest in any of the eight bills: the state must hold its non-federal spending on outpatient and community-based services at its fiscal 2023 level, report to the Secretary, use evidence-based placement criteria, and meet transition-of-care duties under which every IMD taking part must meet one of three alternatives for follow-up care at a lower level of clinical intensity: it is itself able to provide that care; it has an established relationship with another facility or provider that is able to provide that care and accepts patients receiving medical assistance under Medicaid, so it can arrange for a discharged patient to receive it there; or it maintains protocols requiring that contact is made with each discharged beneficiary within 72 hours of discharge, to ensure access to and engagement in follow-up care. Contact within 72 hours is the third of those options, not a duty every facility owes on top of the other two. A rule of construction says nothing in it encourages placement in an institution where a community setting would be more appropriate, and it does not displace §1115 demonstrations. Introduced by Bentz with Goldman — the sponsor of H.R. 5462 — as his original cosponsor, so the member who three times proposed raising the threshold is now also on the bill that leaves the threshold where it is and routes around it. Rep. Andrea Salinas of Oregon joined as a cosponsor on November 17, 2026. Read from the introduced text on 2026-10-13; the transition-of-care alternatives were re-read in that text, and the cosponsor list checked against the bill’s BILLSTATUS record, on 2026-11-23.',
+      'Does not move the bed line and does not strike the age bar. Instead it adds a new §1915(m): from quarters beginning on or after January 1, 2027, a state may elect by state plan amendment — no §1115 waiver negotiation — to claim federal payment for an enrolled adult aged 21 to 64 with a mental disorder in the current DSM who is a patient in an IMD, for up to 30 days in a 12-month period for each person. The conditions are the longest in any of the nine bills: the state must hold its non-federal spending on outpatient and community-based services at its fiscal 2023 level, report to the Secretary, use evidence-based placement criteria, and meet transition-of-care duties under which every IMD taking part must meet one of three alternatives for follow-up care at a lower level of clinical intensity: it is itself able to provide that care; it has an established relationship with another facility or provider that is able to provide that care and accepts patients receiving medical assistance under Medicaid, so it can arrange for a discharged patient to receive it there; or it maintains protocols requiring that contact is made with each discharged beneficiary within 72 hours of discharge, to ensure access to and engagement in follow-up care. Contact within 72 hours is the third of those options, not a duty every facility owes on top of the other two. A rule of construction says nothing in it encourages placement in an institution where a community setting would be more appropriate, and it does not displace §1115 demonstrations. Introduced by Bentz with Goldman — the sponsor of H.R. 5462 — as his original cosponsor, so the member who three times proposed raising the threshold is now also on the bill that leaves the threshold where it is and routes around it. Rep. Andrea Salinas of Oregon joined as a cosponsor on November 17, 2026. Read from the introduced text on 2026-10-13; the transition-of-care alternatives were re-read in that text, and the cosponsor list checked against the bill’s BILLSTATUS record, on 2026-11-23.',
     status: 'Introduced; referred to committee',
     congressUrl: 'https://www.congress.gov/bill/119th-congress/house-bill/10647',
+  },
+  {
+    number: 'S. 5787',
+    slug: 's5787',
+    title: 'Medicaid Inclusion and Non-Discrimination Act',
+    sponsor: 'Alex Padilla',
+    party: 'D',
+    district: 'CA',
+    introduced: '2026-11-19',
+    cosponsors: '3 (2 R, 1 D)',
+    approach: 'Carve out 17–32 beds, with patient-rights conditions',
+    effect:
+      'The first Senate bill in this set, and the only one not in the House Committee on Energy and Commerce: it was read twice and referred to the Senate Committee on Finance. It rewrites §1905(i) itself. The definition keeps its shape — a hospital, nursing facility or secure institution of more than 16 beds primarily engaged in care of persons with mental diseases — and gains an exception: such an institution is not an IMD at all if it has fewer than 33 beds (so, 17 to 32 beds) and meets the requirements the bill writes into a new §1905(i)(5). Those requirements are patient-rights conditions, not facility standards of the ordinary kind: state licensing and accreditation; screening of each patient on admission and at least every six months for physical health, mental health and substance use conditions, with capacity to address them on site or by referral; evaluation of each patient reasonably considered for guardianship or conservatorship, with referrals; a written, individualized treatment or service plan for each patient, including discharge criteria, updated at least every six months; the right to refuse a mode or course of treatment, and to refuse an experimental procedure, without informed, voluntary written consent, except as otherwise required or permitted by law, with the same rights for a guardian or conservator; restraint or seclusion only under a court order or a clinician’s order that is necessary for safety, is not coercion, discipline, convenience or retaliation, and is not a standing or as-needed order, with each use documented and recorded in the patient’s record by the end of each shift; a grievance procedure; confidential access to a state-designated patient’s rights advocacy organization and to an attorney; access to telephone, mail and other communication; religious freedom; referral on discharge to other providers; no sanction for a complaint or grievance; and discharge case management sufficient to return patients to their community of choice safely and quickly. The same section defines “secure” (continuously restricting ingress and egress of committed individuals, with a rule that a minor procedural delay is not a continuous restriction) and sets a bed-count rule: facilities may not be consolidated for counting unless they sit on a single contiguous property, share the same nongovernmental operator, and meet any further criteria the Secretary sets. Section 3 then amends §1902(a)(20) and (21): a state whose plan covers patients under 65 in one of these carved-out institutions must run an oversight, monitoring and auditing process that includes unannounced visits and documented staffing models for occupational therapy and case management, must have utilization review entities decide at least every 90 days whether each patient’s continued stay is necessary and appropriate, must designate protection and advocacy entities able to investigate abuse and neglect, and must report annually to the Secretary on how many such patients it served, their lengths of stay in 90-day increments, the number of restraint and seclusion orders (split by court and clinician orders), and how long patients who no longer needed that level of care waited for discharge. All three cosponsors were original, on November 19, 2026: Sen. Todd Young of Indiana and Sen. Bill Cassidy of Louisiana, both Republicans, and Sen. Adam Schiff of California, a Democrat. Read from the introduced text and the bill’s BILLSTATUS record on 2026-12-01; the text itself did not post to GovInfo until that day, although the bill was introduced on November 19, 2026.',
+    status: 'Introduced; referred to committee',
+    congressUrl: 'https://www.congress.gov/bill/119th-congress/senate-bill/5787',
   },
 ];
 
 /**
  * What the set shows, stated flatly. Each half of this was read off the
  * BILLSTATUS records, not inferred: the referral line is identical in all
- * eight (for H.R. 10647 and H.R. 10270 it is printed in the introduced text
- * itself), and
+ * eight House bills (for H.R. 10647 and H.R. 10270 it is printed in the
+ * introduced text itself); S. 5787's referral to Senate Finance is printed
+ * in its introduced text and its BILLSTATUS record, and
  * the party letters come from the sponsor and cosponsor fields.
  */
 export const BILLS_COMPOSITION =
-  'All eight went to the same place — the House Committee on Energy and Commerce — and none has left it. Not one has had a hearing, a markup, a vote or a CBO score. None of the eight has a Senate companion; the Senate has no vehicle for this at all. The sponsorship is bipartisan across the set rather than within each bill: three of the eight are sponsored by Republicans, and three of the eight carry Republican cosponsors. They also disagree with each other about the remedy, which is seven different answers competing for the same committee slot.';
+  'Eight of the nine went to the same place — the House Committee on Energy and Commerce — and none has left it. The ninth, S. 5787, is the set’s first Senate bill: it went to the Senate Committee on Finance, and it has not left there either. Not one of the nine has had a hearing, a markup, a vote or a CBO score. No House bill in the set has a Senate companion — S. 5787 is a Senate vehicle of its own, not a companion to any of them. The sponsorship is bipartisan across the set rather than within each bill: three of the nine are sponsored by Republicans, and four of the nine carry Republican cosponsors. They also disagree with each other about the remedy, which is eight different answers competing for a committee slot.';
 
 /* ------------------------------------------------------------------ *
  * 6b. THE OTHER LIMIT — MEDICARE'S 190 DAYS
@@ -1179,7 +1203,7 @@ export const MEDICARE_LIMIT = {
       introduced: '2026-03-12',
       committee: 'Senate Finance',
       effect:
-        'The Senate companion approach to the same sentence: amends Title XVIII to eliminate the 190-day lifetime limit. Note the contrast with the IMD bills above — for this limit, a Senate vehicle exists, sponsored by a Republican and cosponsored from both parties.',
+        'The Senate companion approach to the same sentence: amends Title XVIII to eliminate the 190-day lifetime limit. Sponsored by a Republican and cosponsored from both parties.',
       url: 'https://www.congress.gov/bill/119th-congress/senate-bill/4076',
     },
     {
@@ -1189,7 +1213,7 @@ export const MEDICARE_LIMIT = {
       introduced: '2026-10-22',
       committee: 'House Ways and Means and Energy and Commerce',
       effect:
-        'A second House proposal to repeal the cap — and a much wider bill than either of the two above, so it should not be read as a cap repeal with a different sponsor. Section 3 does repeal it: it strikes the 190-day lifetime limit from §1812, for items and services furnished on or after October 1, 2027. But the bill’s own short title is the Behavioral Healthcare Deregulation Act, and the rest of it is deregulation. Section 5 strikes paragraphs (3) and (4) of §1861(f) — the clinical-record requirement and the staffing requirements the Secretary sets for an active program of treatment, which are part of what makes a facility a psychiatric hospital at all — and it strikes subparagraphs (E) and (F) of §1886(s)(4), the requirements that an inpatient psychiatric facility collect and submit standardized patient assessment data at admission and discharge and that the quality data it submits be made public, along with clause (iv) of subparagraph (D). Section 4 bars the §1813 deductible reduction for inpatient psychiatric services furnished to a person admitted after an involuntary commitment order. Section 6 pays for behavioral health integration in primary care at 175 percent of the ordinary rate in 2027, 150 percent in 2028 and 125 percent in 2029, waives budget neutrality for the increase, and funds technical assistance for practices adopting those models. This is a separate bill from the eight Medicaid bills above and is not counted among them. Read from the introduced text on 2026-11-23.',
+        'A second House proposal to repeal the cap — and a much wider bill than either of the two above, so it should not be read as a cap repeal with a different sponsor. Section 3 does repeal it: it strikes the 190-day lifetime limit from §1812, for items and services furnished on or after October 1, 2027. But the bill’s own short title is the Behavioral Healthcare Deregulation Act, and the rest of it is deregulation. Section 5 strikes paragraphs (3) and (4) of §1861(f) — the clinical-record requirement and the staffing requirements the Secretary sets for an active program of treatment, which are part of what makes a facility a psychiatric hospital at all — and it strikes subparagraphs (E) and (F) of §1886(s)(4), the requirements that an inpatient psychiatric facility collect and submit standardized patient assessment data at admission and discharge and that the quality data it submits be made public, along with clause (iv) of subparagraph (D). Section 4 bars the §1813 deductible reduction for inpatient psychiatric services furnished to a person admitted after an involuntary commitment order. Section 6 pays for behavioral health integration in primary care at 175 percent of the ordinary rate in 2027, 150 percent in 2028 and 125 percent in 2029, waives budget neutrality for the increase, and funds technical assistance for practices adopting those models. This is a separate bill from the nine Medicaid bills above and is not counted among them. Rep. Guy Reschenthaler of Pennsylvania joined as its first cosponsor on November 30, 2026 (checked against the bill’s BILLSTATUS record on 2026-12-01). Read from the introduced text on 2026-11-23.',
       url: 'https://www.congress.gov/bill/119th-congress/house-bill/10876',
     },
   ] as MedicareBill[],
@@ -1528,7 +1552,7 @@ export const ACTION_TARGETS: ActionTarget[] = [
     id: 'carbajal',
     who: 'Rep. Salud Carbajal',
     role: 'Sponsor, H.R. 4022 — California’s 24th district',
-    why: 'His is the only one of the eight bills that pairs repeal with a duty on states to build outpatient and crisis capacity, which is the drafting that answers the main objection to repeal.',
+    why: 'His is the only one of the nine bills that pairs repeal with a duty on states to build outpatient and crisis capacity, which is the drafting that answers the main objection to repeal.',
     url: 'https://carbajal.house.gov/contact/',
     method: 'Web form.',
     verified: '2026-09-02',
@@ -1564,10 +1588,19 @@ export const ACTION_TARGETS: ActionTarget[] = [
     id: 'bentz',
     who: 'Rep. Cliff Bentz',
     role: 'Sponsor, H.R. 10647 — Oregon’s 2nd district',
-    why: 'Lead sponsor of the newest bill, introduced October 1, 2026 with Goldman as cosponsor and joined by Salinas on November 17, 2026: the state-plan route, capped at 30 days, with the maintenance-of-effort and discharge conditions attached. His office is the one to ask when it gets a hearing, and whether the 30-day cap is the price of the option or a position he would move on.',
+    why: 'Lead sponsor of the bill introduced October 1, 2026 with Goldman as cosponsor and joined by Salinas on November 17, 2026: the state-plan route, capped at 30 days, with the maintenance-of-effort and discharge conditions attached. His office is the one to ask when it gets a hearing, and whether the 30-day cap is the price of the option or a position he would move on.',
     url: 'https://bentz.house.gov/contact',
     method: 'Web form.',
     verified: '2026-10-13',
+  },
+  {
+    id: 'padilla',
+    who: 'Sen. Alex Padilla',
+    role: 'Sponsor, S. 5787 — California',
+    why: 'He introduced the set’s first Senate bill on November 19, 2026: the 17-to-32-bed carve-out with the patient-rights conditions, now in the Senate Committee on Finance. His office is the one to ask when it gets a hearing, and whether the Senate will move a vehicle of its own while the eight House bills wait.',
+    url: 'https://www.padilla.senate.gov/contact/',
+    method: 'Web form.',
+    verified: '2026-12-01',
   },
   {
     id: 'yours',
@@ -1582,7 +1615,7 @@ export const ACTION_TARGETS: ActionTarget[] = [
     id: 'senators',
     who: 'Your two senators',
     role: 'Statewide',
-    why: 'These particular bills are in the House, so a senator cannot vote on them yet. Writing anyway matters because any repeal or threshold change ultimately needs the Senate, and companion bills start with senators who already hear about it.',
+    why: 'Eight of these bills are in the House, so a senator cannot vote on them yet — but the ninth, S. 5787, is already in the Senate, and any repeal or threshold change that passes the House still needs the Senate. Writing matters because companion bills start with senators who already hear about it.',
     url: 'https://www.senate.gov/senators/senators-contact.htm',
     method: 'Pick your state, then use each senator’s own form.',
     verified: '2026-08-26',
@@ -2242,7 +2275,7 @@ export const CLOSEST_CALL = {
 };
 
 export const LIVE_BILLS_NOTE =
-  'Eight bills in the 119th Congress would change this rule, and all eight are sitting in the same committee. Not one of them has a Senate companion — the Michelle Alyssa Go Act has now been introduced in three consecutive Congresses without ever getting one, and its cosponsor count and its bipartisanship have both gone down since the 118th. No CBO score exists for any of the eight; a bill has to leave committee to get one.';
+  'Nine bills in the 119th Congress would change this rule. Eight are sitting in the House Committee on Energy and Commerce; the ninth, S. 5787, is in the Senate Committee on Finance — the set’s first Senate vehicle, though it is no House bill’s companion: the Michelle Alyssa Go Act has now been introduced in three consecutive Congresses without ever getting one, and its cosponsor count and its bipartisanship have both gone down since the 118th. No CBO score exists for any of the nine; a bill has to leave committee to get one.';
 
 /** The answer to “which party did this”, which is that the question has no answer. */
 export const PARTY_VERDICT = {
@@ -2602,6 +2635,17 @@ export const SOURCES: SourceEntry[] = [
     url: 'https://www.govinfo.gov/content/pkg/BILLS-119hr10270ih/html/BILLS-119hr10270ih.htm',
     kind: 'primary',
     used: 'The eighth bill: the new §1905(i)(2) carve-out taking certified community behavioral health clinics, community mental health centers, crisis receiving and stabilization facilities and mental health and substance use urgent care facilities out of the IMD definition, with the §1905(ll) definitions and their conditions, read in full.',
+  },
+  /* --- Added 2026-12-01 with the ninth bill. The S. 5787 text was
+     fetched and read in full that day from GovInfo, with its BILLSTATUS
+     record; the text had not posted when the bill was introduced on
+     2026-11-19, which is why the bill is added now and not then. --- */
+  {
+    name: 'S. 5787 (Medicaid Inclusion and Non-Discrimination Act / MIND Act), introduced text',
+    org: 'U.S. Government Publishing Office (GovInfo)',
+    url: 'https://www.govinfo.gov/content/pkg/BILLS-119s5787is/html/BILLS-119s5787is.htm',
+    kind: 'primary',
+    used: 'The ninth bill, and the first Senate bill in the set: the rewritten §1905(i), its exception for institutions of 17 to 32 beds meeting the new §1905(i)(5) patient-rights requirements, and the §1902(a) state-plan oversight, utilization-review and annual-report duties, read in full.',
   },
   {
     name: 'H.R. 4619 (Medicare Mental Health Inpatient Equity Act of 2025), introduced text',
