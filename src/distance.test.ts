@@ -59,7 +59,7 @@ describe('the distance-to-repeal panels, as served', () => {
     expect(readout).toBeGreaterThan(law);
   });
 
-  it('dates the page 2026-12-01 in the sitemap', async () => {
+  it('dates the page 2026-12-16 in the sitemap', async () => {
     const limiter = { limit: vi.fn(async () => ({ success: true })) };
     const env = {
       AI: { run: vi.fn() } as unknown as Ai,
@@ -69,7 +69,7 @@ describe('the distance-to-repeal panels, as served', () => {
     } satisfies Env;
     const res = await worker.fetch(new Request('https://16bedlimit.com/sitemap.xml'), env);
     expect(await res.text()).toContain(
-      '<loc>https://16bedlimit.com/</loc><lastmod>2026-12-01</lastmod>',
+      '<loc>https://16bedlimit.com/</loc><lastmod>2026-12-16</lastmod>',
     );
   });
 });

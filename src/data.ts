@@ -22,7 +22,7 @@ export const RETRIEVED = '2026-08-26';
  * page's visible content changes; leave RETRIEVED alone unless the data
  * itself was re-fetched.
  */
-export const PAGE_UPDATED = '2026-12-01';
+export const PAGE_UPDATED = '2026-12-16';
 
 export interface Sourced<T> {
   value: T;
@@ -1025,12 +1025,12 @@ export const BILLS: Bill[] = [
     party: 'D',
     district: 'NY-10',
     introduced: '2025-09-18',
-    cosponsors: '14 (10 D, 4 R)',
+    cosponsors: '15 (11 D, 4 R)',
     approach: 'Raise the threshold',
     spectrum: 54,
     spectrumLabel: 'raise the line to 36 beds',
     effect:
-      'Redefines an institution for mental diseases to exclude facilities of 36 beds or fewer, if they meet certain standards. Facilities up to 36 beds could bill Medicaid.',
+      'Redefines an institution for mental diseases to exclude facilities of 36 beds or fewer, if they meet certain standards. Facilities up to 36 beds could bill Medicaid. Rep. Brendan Boyle of Pennsylvania joined as a cosponsor on December 15, 2026 (checked against the bill’s BILLSTATUS record on 2026-12-16).',
     status: 'Introduced; referred to committee',
     congressUrl: 'https://www.congress.gov/bill/119th-congress/house-bill/5462',
     priorVersion: 'H.R. 8575 (118th Congress)',
