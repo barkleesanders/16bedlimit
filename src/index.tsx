@@ -818,7 +818,13 @@ app.get('/', (c) => {
   // on is correct on workers.dev today and on the custom domain tomorrow,
   // with no redeploy in between.
   const origin = new URL(c.req.url).origin;
-  const title = "The 16-Bed Limit — Medicaid's psychiatric-care rule";
+  const title = "The 16-Bed Limit — Repeal Medicaid's IMD Exclusion";
+  // Share-card copy (og:description / twitter:description). The plain meta
+  // description below stays the factual summary; this line matches og.png.
+  const shareDesc =
+    'No sobriety requirement means no recovery. Repeal the IMD exclusion so Medicaid funds real treatment.';
+  // Bump when og.png changes: scrapers (Facebook, X, LinkedIn) cache by URL.
+  const ogImage = `${origin}/og.png?v=20261216`;
   const desc =
     'Medicaid will not pay for adults aged 21 to 64 in a psychiatric facility with more than 16 beds. The average psychiatric hospital has 108. Here is the rule, the data, and the bills that would change it.';
 
@@ -837,26 +843,26 @@ app.get('/', (c) => {
         <link rel="canonical" href={`${origin}/`} />
         <meta property="og:site_name" content="The 16-Bed Limit" />
         <meta property="og:locale" content="en_US" />
-        <meta property="og:title" content="Medicaid stops paying at 16 beds." />
-        <meta property="og:description" content={desc} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={shareDesc} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`${origin}/`} />
-        <meta property="og:image" content={`${origin}/og.png`} />
-        <meta property="og:image:secure_url" content={`${origin}/og.png`} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:secure_url" content={ogImage} />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content={String(OG_WIDTH)} />
         <meta property="og:image:height" content={String(OG_HEIGHT)} />
         <meta
           property="og:image:alt"
-          content="Medicaid stops paying at 16 beds. Federal bed limit 16, average psychiatric hospital 108, fewer than 8 percent of hospitals eligible, 36,150 state psychiatric beds in 2023."
+          content="HOUSING FIRST IN TREATMENT BEDS — NOT DRUG-ENCOURAGED HOUSING. No sobriety requirement means no recovery. Repeal the IMD exclusion so Medicaid funds real treatment. 16bedlimit.com"
         />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Medicaid stops paying at 16 beds." />
-        <meta name="twitter:description" content={desc} />
-        <meta name="twitter:image" content={`${origin}/og.png`} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={shareDesc} />
+        <meta name="twitter:image" content={ogImage} />
         <meta
           name="twitter:image:alt"
-          content="Medicaid stops paying at 16 beds. The average psychiatric hospital has 108."
+          content="HOUSING FIRST IN TREATMENT BEDS — NOT DRUG-ENCOURAGED HOUSING. No sobriety requirement means no recovery. Repeal the IMD exclusion so Medicaid funds real treatment. 16bedlimit.com"
         />
         <meta name="theme-color" content="#f6f4ef" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
