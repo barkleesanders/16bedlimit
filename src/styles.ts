@@ -85,7 +85,10 @@ a:hover { color: var(--signal); }
 @media (max-width: 720px) { .mast__nav { display: none; } }
 
 /* ---------- hero ---------- */
-.hero { padding: clamp(2rem, 6vw, 4rem) 0 1rem; }
+/* Longhands, not the padding shorthand: the hero sits on the same element as
+   .wrap, and a shorthand here zeroed .wrap's side gutter, so the headline,
+   readout and FIG. 01 ran edge to edge on phones (measured at 375px). */
+.hero { padding-top: clamp(2rem, 6vw, 4rem); padding-bottom: 1rem; }
 .hero__kicker {
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--ink-3); margin: 0 0 1.1rem;
@@ -171,6 +174,12 @@ p { max-width: 68ch; }
 .why__list { padding-left: 1.1rem; margin: 0 0 1.4rem; }
 .why__list li { font-size: 15.5px; color: var(--ink-2); margin-bottom: 0.7rem; }
 .why__src { font-family: var(--mono); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+/* A run of adjacent source links (caveat lines) or a long note span has no
+   break opportunity under nowrap, so it pushed the document to ~3,300px wide
+   at every viewport. Let those wrap; keep short single labels together on
+   wide screens, and let everything wrap on phones. */
+.caveat .why__src, span.why__src { white-space: normal; }
+@media (max-width: 620px) { .why__src { white-space: normal; overflow-wrap: anywhere; } }
 .why__gap { border: 1px solid var(--signal); background: var(--signal-bg); padding: 1rem 1.1rem; }
 .why__gap b { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--signal); margin-bottom: 0.5rem; }
 .why__gap p { margin: 0 0 0.7rem; font-size: 15.5px; max-width: none; }
@@ -436,7 +445,7 @@ footer p { font-size: 14px; color: var(--ink-2); }
 .target__why{font-size:.85rem;line-height:1.5;margin-bottom:.55rem}
 .target__how{font-size:.78rem;color:oklch(0.46 0.016 260);margin-bottom:.7rem;line-height:1.45}
 .target__link{font-family:var(--mono);font-size:.78rem}
-@media (max-width:640px){.draft__bodymax-height:11rem}
+@media (max-width:640px){.draft__body{max-height:11rem}}
 
 /* --- top-of-page call to action --- */
 .cta{margin:2.2rem 0 0;padding:1.3rem 1.4rem;border:1px solid oklch(0.235 0.014 260);
