@@ -167,7 +167,7 @@ export function prefersMarkdown(accept: string | undefined): boolean {
   let html = -1;
   for (const part of accept.split(',')) {
     const [rawType = '', ...params] = part.trim().split(';');
-    const qp = params.map((p) => p.trim()).find((p) => p.startsWith('q='));
+    const qp = params.map((p) => p.trim().toLowerCase()).find((p) => p.startsWith('q='));
     const q = qp ? Number.parseFloat(qp.slice(2)) : 1;
     const t = rawType.trim().toLowerCase();
     if (t === 'text/markdown') md = Math.max(md, q);

@@ -1007,7 +1007,7 @@ app.get('/', (c) => {
                 <a
                   href="#headline-note"
                   class="hero__note-mark"
-                  aria-label="Read the legal nuance behind this figure"
+                  aria-label="Read the legal nuance behind the 16-bed line"
                 >
                   *
                 </a>

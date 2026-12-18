@@ -8,7 +8,7 @@
  *
  * ONE DELIBERATE EXCEPTION (added 2026-12-18): src/deaths.ts. Its ledger holds
  * MODELED and DERIVED figures (for example deaths inside state hospitals, which
- * nobody published). Each is labelled COUNTED, MODELED or DERIVED on the page,
+ * nobody published). Each is labelled COUNTED, MODELED, DERIVED or MIXED on the page,
  * shows its method beside the number, and is asserted in data.test.ts. The
  * no-estimates rule still holds for everything else in this file.
  *
@@ -92,7 +92,7 @@ export const STATUTE = {
  * and the managed-care carve-in, which is why it is named separately here.
  */
 export const HEADLINE_FOOTNOTE = {
-  lede: 'The bar applies only to adults aged 21-64 treated in a facility that meets Medicaid’s statutory definition of an “institution for mental diseases” (IMD) — the 16-bed line quoted above is part of that definition, not a separate rule.',
+  lede: 'The bar applies only to adults aged 21-64 treated in a facility that meets Medicaid’s statutory definition of an “institution for mental diseases” (IMD) — the 16-bed line this site is named for is part of that definition, not a separate rule.',
   exceptions:
     'It is not absolute. States can route around it for some patients through a section 1115 waiver, a 15-day managed-care carve-in, and a 30-day substance-use-disorder option — see Waivers and Who decides — and IMDs can receive a separate, capped share of Medicaid disproportionate-share (DSH) payments under 42 U.S.C. §1396r-4(h), a different mechanism from the exclusion itself.',
   dshSource:
@@ -3334,7 +3334,7 @@ export function buildKnowledgeBase(): string {
     '## Deaths inside versus outside psychiatric hospitals, 1965 to today (added 2026-12-18)',
   );
   lines.push(
-    `${DEATHS_SECTION.noCount} ${DEATHS_SECTION.lede} Each number below is labelled COUNTED, MODELED or DERIVED; say which one when you quote it, and never present a MODELED number as a count.`,
+    `${DEATHS_SECTION.noCount} ${DEATHS_SECTION.lede} Each number below is labelled COUNTED, MODELED, DERIVED or MIXED (counted and modeled years combined); say which one when you quote it, and never present a MODELED or MIXED number as a count.`,
   );
   for (const r of DEATHS_LEDGER) {
     lines.push(

@@ -168,7 +168,7 @@ describe('the page as served', () => {
     const html = await res.text();
     expect(html).toContain('class="hero__lede hero__lede--war"');
     expect(html).toContain('nearly 7 times the US military dead of World War I and World War II');
-    expect(html).toContain('about one World War II');
+    expect(html).toContain('are estimated at about one World War II');
     expect(html).toContain('has never been measured');
     // "nearly 7 times" = 3,538,399 / 521,915; "about one WWII" = central inside 395,384 / 405,399.
     expect(combinedCeiling() / WAR_DEATHS.combined).toBeGreaterThan(6.5);

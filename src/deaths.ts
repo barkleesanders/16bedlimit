@@ -256,7 +256,7 @@ export const DEATHS_SECTION = {
   noCount:
     'No agency or study has counted deaths caused by the IMD exclusion. This page counts the deaths that would have been harder inside a facility, labels each number counted, modeled or derived, and shows where the evidence stops.',
   heroLine:
-    'Since 1965, about 3.5 million Americans have died by suicide or overdose outside psychiatric hospitals: nearly 7 times the US military dead of World War I and World War II combined. Deaths inside state mental hospitals over the same years come to about one World War II. How much of either traces to this rule has never been measured.',
+    'Since 1965, about 3.5 million Americans have died by suicide or overdose outside psychiatric hospitals: nearly 7 times the US military dead of World War I and World War II combined. Deaths inside state mental hospitals since 1965 are estimated at about one World War II. How much of either traces to this rule has never been measured.',
   warLine:
     'For scale: the 3.5 million ceiling is about 6.8 times the 521,915 US military deaths in World War I (116,516) and World War II (405,399) combined. Restricted to people with a psychotic disorder, the outside count is 0.5 to 1.1 times that combined total. Those two wars were one-time sums over a few years; the deaths here are spread over six decades.',
   footer:
