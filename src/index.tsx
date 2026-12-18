@@ -1,5 +1,14 @@
 import { Hono } from 'hono';
 import { secureHeaders } from 'hono/secure-headers';
+import {
+  aiTxt,
+  indexMd,
+  llmsFullTxt,
+  llmsTxt,
+  markdownTokens,
+  prefersMarkdown,
+  robotsTxt,
+} from './agent-surfaces';
 import { HeroChart, SizeChart, WaiverMap } from './charts';
 import { CLIENT_JS } from './client-script';
 import {
@@ -224,11 +233,27 @@ app.get(
     }),
 );
 
-app.get('/robots.txt', (c) =>
-  c.text(
-    `User-agent: *\nAllow: /\nSitemap: ${c.env.SITE_ORIGIN || ''}/sitemap.xml\n# WebMCP: this site offers in-browser agent tools via document.modelContext.\n# Agents that support WebMCP: prefer the registered tools over scraping HTML.\n# Tool catalogue: /.well-known/webmcp.json - Site guide: /llms.txt\n`,
-  ),
-);
+// Agent-readable discovery files (AI-native layer, /ship Phase 4.17). All
+// generated in src/agent-surfaces.ts from the same content modules the page
+// renders from — never hand-maintained. Inventory: AI-NATIVE.md.
+const siteOrigin = (c: { env: Bindings; req: { url: string } }) =>
+  c.env.SITE_ORIGIN || new URL(c.req.url).origin;
+const MD_HEADERS = (body: string) => ({
+  'content-type': 'text/markdown; charset=utf-8',
+  'x-markdown-tokens': String(markdownTokens(body)),
+  'cache-control': 'public, max-age=3600',
+});
+
+app.get('/robots.txt', (c) => c.text(robotsTxt(siteOrigin(c))));
+app.get('/ai.txt', (c) => c.text(aiTxt(siteOrigin(c))));
+app.get('/llms-full.txt', (c) => {
+  const body = llmsFullTxt(siteOrigin(c));
+  return c.body(body, 200, MD_HEADERS(body));
+});
+app.get('/index.md', (c) => {
+  const body = indexMd(siteOrigin(c));
+  return c.body(body, 200, MD_HEADERS(body));
+});
 
 app.get('/sitemap.xml', (c) => {
   const o = c.env.SITE_ORIGIN || new URL(c.req.url).origin;
@@ -334,14 +359,12 @@ const WEBMCP_MANIFEST = {
 
 app.get('/.well-known/webmcp.json', (c) => c.json(WEBMCP_MANIFEST));
 
-// Minimal llms.txt (the site had none): name, the homepage's own summary,
-// and the WebMCP section. No page index is fabricated — the sitemap is
-// the index.
-app.get('/llms.txt', (c) =>
-  c.text(
-    `# The 16-Bed Limit\n\nMedicaid will not pay for adults aged 21 to 64 in a psychiatric facility with more than 16 beds. The average psychiatric hospital has 108. Here is the rule, the data, and the bills that would change it.\n\n## WebMCP tools\n\nThis site registers WebMCP tools in the browser via document.modelContext. Agents that support WebMCP: prefer these tools over scraping HTML. Tool catalogue (JSON): /.well-known/webmcp.json\n\n- \`get_the_rule\` — Get the rule this site explains: Medicaid's Institution for Mental Diseases (IMD) exclusion — the statutory definition of an IMD and the payment exclusion itself, each with its U.S. Code citation and source, plus the site's citation caveat and retrieval date.\n- \`get_bed_numbers\` — Get the site's psychiatric bed numbers: the headline figures (peak year and beds, latest year and beds, percentage decline) and the full measured bed-count series. Measured census and survey years only — no interpolation.\n- \`get_waiver_status\` — Get section 1115 IMD waiver status: which states hold approved or pending waivers for substance-use-disorder (SUD) and serious-mental-illness (SMI) treatment, as of the tracker's date. Pass a two-letter state code to get just that state's status.\n- \`list_sources\` — List every source behind this site's figures (Congressional Research Service, MACPAC, Treatment Advocacy Center, Bureau of Justice Statistics, KFF and others), with links — the same source list the site's Sources section publishes.\n- \`navigate_to_section\` — Navigate the visitor's browser to a section of this page by its anchor id. Allowed sections: rule, order, scale, waivers, history, record, instead, deaths, bills, medicare, reentry, work, debate, levers, act, sources, veteran-resources.\n`,
-  ),
-);
+// llms.txt: the index of agent surfaces (llmstxt.org shape). The sitemap is
+// the page index; the full corpus is /llms-full.txt.
+app.get('/llms.txt', (c) => {
+  const body = llmsTxt(siteOrigin(c));
+  return c.body(body, 200, MD_HEADERS(body));
+});
 
 /* ================================================================
  * DATA API — the research layer, public and citable
@@ -821,6 +844,13 @@ function mailto(intent: (typeof CONTACT_INTENTS)[number]): string {
 const KEY_YEARS = new Set([1965, 1988]);
 
 app.get('/', (c) => {
+  // Markdown twin by content negotiation (same body as /index.md). Browsers
+  // never send text/markdown ahead of text/html, so humans are unaffected.
+  if (prefersMarkdown(c.req.header('accept'))) {
+    const body = indexMd(siteOrigin(c));
+    return c.body(body, 200, { ...MD_HEADERS(body), vary: 'Accept' });
+  }
+  c.header('vary', 'Accept');
   // Self-referencing on purpose. Absolute social URLs must resolve at the
   // moment a scraper reads them, and SITE_ORIGIN can legitimately name a
   // domain that is not serving yet (freshly registered, DNS still moving).
@@ -876,12 +906,24 @@ app.get('/', (c) => {
           content="HOUSING FIRST IN TREATMENT BEDS — NOT DRUG-ENCOURAGED HOUSING. No sobriety requirement means no recovery. Repeal the IMD exclusion so Medicaid funds real treatment. 16bedlimit.com"
         />
         <meta name="theme-color" content="#f6f4ef" />
+        {/* Primary text font: Allo, self-hosted (fleet font standard, FONT-STANDARD.md;
+            @font-face in styles.ts, license at /fonts/OFL.txt). JetBrains Mono stays
+            as the named SECONDARY face for readouts and headings, from Google Fonts. */}
+        <link
+          rel="preload"
+          href="/fonts/AlloVariable-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin=""
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
         />
+        <link rel="alternate" type="text/markdown" href="/index.md" />
+        <link rel="describedby" href="/llms.txt" />
         <link
           rel="icon"
           href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f4ef'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='19' font-weight='700' text-anchor='middle' fill='%23c0392b'%3E16%3C/text%3E%3C/svg%3E"

@@ -28,7 +28,7 @@ untouched (the registrar no-ops and the page behaves exactly as before).
 | `navigate_to_section` | Action | `section` (required, allowlisted anchor id) | in-page anchor navigation (`location.hash` + `scrollIntoView`) | `{"section":"waivers"}` |
 
 Allowed `navigate_to_section` anchors (the page's own section ids): `rule`, `order`,
-`scale`, `waivers`, `history`, `record`, `instead`, `bills`, `medicare`, `reentry`,
+`scale`, `waivers`, `history`, `record`, `instead`, `deaths`, `bills`, `medicare`, `reentry`,
 `work`, `debate`, `levers`, `act`, `sources`, `veteran-resources`.
 
 No Sensitive tools. **The question box is deliberately not a tool**: asking it spends a

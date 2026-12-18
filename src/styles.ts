@@ -6,11 +6,19 @@
  * light, high contrast, precise rules — not a dark terminal, which is the
  * reflex for anything "technical".
  *
- * Type: JetBrains Mono for readouts and headings (deliberate), IBM Plex Sans
- * for prose. Color: OKLCH throughout, every neutral tinted, no raw #000/#fff.
+ * Type: JetBrains Mono for readouts and headings (deliberate, secondary face);
+ * Allo for prose — self-hosted, the fleet font standard (public/fonts/, OFL.txt).
+ * Color: OKLCH throughout, every neutral tinted, no raw #000/#fff.
  */
 
 export const CSS = `
+@font-face {
+  font-family: "Allo";
+  src: url("/fonts/AlloVariable-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --bg:        oklch(0.968 0.006 85);
   --panel:     oklch(0.995 0.003 85);
@@ -31,7 +39,8 @@ export const CSS = `
   --pend:      oklch(0.640 0.120 92);
 
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --sans: "Allo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --allo-rond: 35;
 
   --gut: clamp(1rem, 4vw, 2.5rem);
   --maxw: 1180px;
@@ -50,6 +59,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
+  font-optical-sizing: auto;
+  font-variation-settings: "ROND" var(--allo-rond);
   font-size: 17px;
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
