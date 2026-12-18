@@ -6,8 +6,24 @@
  * or remembered. If a figure has no primary/secondary source it does not
  * appear on the site.
  *
+ * ONE DELIBERATE EXCEPTION (added 2026-12-18): src/deaths.ts. Its ledger holds
+ * MODELED and DERIVED figures (for example deaths inside state hospitals, which
+ * nobody published). Each is labelled COUNTED, MODELED or DERIVED on the page,
+ * shows its method beside the number, and is asserted in data.test.ts. The
+ * no-estimates rule still holds for everything else in this file.
+ *
  * All entries below were fetched and cross-checked on 2026-08-26.
  */
+
+import {
+  DEATHS_CAUSATION,
+  DEATHS_LEDGER,
+  DEATHS_LIMITS,
+  DEATHS_SECTION,
+  DEATHS_SOURCES,
+  DEATHS_VERDICTS,
+  WAR_DEATHS,
+} from './deaths';
 
 export const RETRIEVED = '2026-08-26';
 
@@ -22,7 +38,7 @@ export const RETRIEVED = '2026-08-26';
  * page's visible content changes; leave RETRIEVED alone unless the data
  * itself was re-fetched.
  */
-export const PAGE_UPDATED = '2026-12-16';
+export const PAGE_UPDATED = '2026-12-18';
 
 export interface Sourced<T> {
   value: T;
@@ -3081,6 +3097,9 @@ export const SOURCES: SourceEntry[] = [
     kind: 'government',
     used: 'A state agency summary of the H.R. 1 community-engagement requirement as it affects addiction treatment providers.',
   },
+  /* --- Added 2026-12-18 for the deaths ledger (src/deaths.ts). The figures were
+     read from search excerpts of these pages, not from the full documents. --- */
+  ...DEATHS_SOURCES,
 ];
 
 /* ------------------------------------------------------------------ *
@@ -3309,6 +3328,28 @@ export function buildKnowledgeBase(): string {
       `${f.vehicle}: CAN — ${f.canDo} CANNOT — ${f.cannot} Authority: ${f.authorityName} (${f.authority})`,
     );
   }
+  lines.push('');
+
+  lines.push(
+    '## Deaths inside versus outside psychiatric hospitals, 1965 to today (added 2026-12-18)',
+  );
+  lines.push(
+    `${DEATHS_SECTION.noCount} ${DEATHS_SECTION.lede} Each number below is labelled COUNTED, MODELED or DERIVED; say which one when you quote it, and never present a MODELED number as a count.`,
+  );
+  for (const r of DEATHS_LEDGER) {
+    lines.push(
+      `- ${r.line}: about ${r.central.toLocaleString('en-US')} (${r.low.toLocaleString('en-US')} to ${r.high.toLocaleString('en-US')}), ${r.kind.toUpperCase()}. ${r.method}`,
+    );
+  }
+  for (const v of DEATHS_VERDICTS) {
+    lines.push(`- Counting ${v.who}: outside ${v.outside}; inside ${v.inside}. ${v.reading}`);
+  }
+  lines.push(
+    `- War comparison: WWI ${WAR_DEATHS.wwi.total.toLocaleString('en-US')} and WWII ${WAR_DEATHS.wwii.total.toLocaleString('en-US')} US military deaths, ${WAR_DEATHS.combined.toLocaleString('en-US')} combined (${WAR_DEATHS.sourceName}). ${DEATHS_SECTION.warLine}`,
+  );
+  lines.push(`- ${DEATHS_CAUSATION.premise}`);
+  lines.push(`- ${DEATHS_CAUSATION.needed}`);
+  for (const l of DEATHS_LIMITS) lines.push(`- LIMIT: ${l}`);
 
   return lines.join('\n');
 }

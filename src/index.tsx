@@ -71,6 +71,17 @@ import {
   WHY_SIXTEEN,
   WORK_REQUIREMENTS,
 } from './data';
+import {
+  DEATHS_CAUSATION,
+  DEATHS_CONTEXT,
+  DEATHS_LEDGER,
+  DEATHS_LIMITS,
+  DEATHS_REPORT,
+  DEATHS_SECTION,
+  DEATHS_SHARES,
+  DEATHS_VERDICTS,
+  WAR_DEATHS,
+} from './deaths';
 import { DistancePanels } from './distance';
 import { FRESHNESS_KEY, type FreshnessReport, runFreshnessCheck } from './freshness';
 import { OG_HEIGHT, OG_WIDTH, ogPng } from './og-image';
@@ -304,7 +315,7 @@ const WEBMCP_MANIFEST = {
     {
       name: 'navigate_to_section',
       description:
-        "Navigate the visitor's browser to a section of this page by its anchor id. Allowed sections: rule, order, scale, waivers, history, record, instead, bills, medicare, reentry, work, debate, levers, act, sources, veteran-resources.",
+        "Navigate the visitor's browser to a section of this page by its anchor id. Allowed sections: rule, order, scale, waivers, history, record, instead, deaths, bills, medicare, reentry, work, debate, levers, act, sources, veteran-resources.",
       class: 'action',
       inputSchema: {
         type: 'object',
@@ -328,7 +339,7 @@ app.get('/.well-known/webmcp.json', (c) => c.json(WEBMCP_MANIFEST));
 // the index.
 app.get('/llms.txt', (c) =>
   c.text(
-    `# The 16-Bed Limit\n\nMedicaid will not pay for adults aged 21 to 64 in a psychiatric facility with more than 16 beds. The average psychiatric hospital has 108. Here is the rule, the data, and the bills that would change it.\n\n## WebMCP tools\n\nThis site registers WebMCP tools in the browser via document.modelContext. Agents that support WebMCP: prefer these tools over scraping HTML. Tool catalogue (JSON): /.well-known/webmcp.json\n\n- \`get_the_rule\` — Get the rule this site explains: Medicaid's Institution for Mental Diseases (IMD) exclusion — the statutory definition of an IMD and the payment exclusion itself, each with its U.S. Code citation and source, plus the site's citation caveat and retrieval date.\n- \`get_bed_numbers\` — Get the site's psychiatric bed numbers: the headline figures (peak year and beds, latest year and beds, percentage decline) and the full measured bed-count series. Measured census and survey years only — no interpolation.\n- \`get_waiver_status\` — Get section 1115 IMD waiver status: which states hold approved or pending waivers for substance-use-disorder (SUD) and serious-mental-illness (SMI) treatment, as of the tracker's date. Pass a two-letter state code to get just that state's status.\n- \`list_sources\` — List every source behind this site's figures (Congressional Research Service, MACPAC, Treatment Advocacy Center, Bureau of Justice Statistics, KFF and others), with links — the same source list the site's Sources section publishes.\n- \`navigate_to_section\` — Navigate the visitor's browser to a section of this page by its anchor id. Allowed sections: rule, order, scale, waivers, history, record, instead, bills, medicare, reentry, work, debate, levers, act, sources, veteran-resources.\n`,
+    `# The 16-Bed Limit\n\nMedicaid will not pay for adults aged 21 to 64 in a psychiatric facility with more than 16 beds. The average psychiatric hospital has 108. Here is the rule, the data, and the bills that would change it.\n\n## WebMCP tools\n\nThis site registers WebMCP tools in the browser via document.modelContext. Agents that support WebMCP: prefer these tools over scraping HTML. Tool catalogue (JSON): /.well-known/webmcp.json\n\n- \`get_the_rule\` — Get the rule this site explains: Medicaid's Institution for Mental Diseases (IMD) exclusion — the statutory definition of an IMD and the payment exclusion itself, each with its U.S. Code citation and source, plus the site's citation caveat and retrieval date.\n- \`get_bed_numbers\` — Get the site's psychiatric bed numbers: the headline figures (peak year and beds, latest year and beds, percentage decline) and the full measured bed-count series. Measured census and survey years only — no interpolation.\n- \`get_waiver_status\` — Get section 1115 IMD waiver status: which states hold approved or pending waivers for substance-use-disorder (SUD) and serious-mental-illness (SMI) treatment, as of the tracker's date. Pass a two-letter state code to get just that state's status.\n- \`list_sources\` — List every source behind this site's figures (Congressional Research Service, MACPAC, Treatment Advocacy Center, Bureau of Justice Statistics, KFF and others), with links — the same source list the site's Sources section publishes.\n- \`navigate_to_section\` — Navigate the visitor's browser to a section of this page by its anchor id. Allowed sections: rule, order, scale, waivers, history, record, instead, deaths, bills, medicare, reentry, work, debate, levers, act, sources, veteran-resources.\n`,
   ),
 );
 
@@ -931,6 +942,7 @@ app.get('/', (c) => {
               <a href="#history">History</a>
               <a href="#record">The record</a>
               <a href="#instead">Consequences</a>
+              <a href="#deaths">Deaths</a>
               <a href="#bills">Bills</a>
               <a href="#medicare">190 days</a>
               <a href="#reentry">Reentry</a>
@@ -948,7 +960,7 @@ app.get('/', (c) => {
           <div class="wrap hero">
             <p class="hero__kicker">Medicaid · 42 U.S.C. §1396d · in force since 1965</p>
             <h1>
-              Medicaid stops paying at <b>16 beds</b>
+              Don’t reform the IMD exclusion — <b>repeal it 100%</b>
               <sup>
                 <a
                   href="#headline-note"
@@ -961,14 +973,17 @@ app.get('/', (c) => {
               .
             </h1>
             <p class="hero__lede">
-              Medicaid has refused to pay for adults in psychiatric institutions since it was
-              created in 1965, and since 1988 the statute has drawn that line at 16 beds. If an
-              adult between 21 and 64 is treated in a psychiatric or addiction facility with more
-              than 16 beds, federal Medicaid pays nothing toward their care.
+              Federal law bans Medicaid from paying for adults 21–64 in psychiatric hospitals over
+              16 beds. The average psychiatric hospital in the United States has 108, and fewer than
+              8% have 16 or fewer. The rule does not fund small hospitals. It defunds almost all of
+              them.
             </p>
             <p class="hero__lede hero__lede--turn">
-              The average psychiatric hospital in the United States has 108 beds. So the rule does
-              not fund small hospitals. It defunds almost all of them.
+              Fund real treatment beds — structured, drug-free, paired with housing — so people get
+              well instead of dying.
+            </p>
+            <p class="hero__lede hero__lede--war">
+              {DEATHS_SECTION.heroLine} <a href="#deaths">See the ledger.</a>
             </p>
 
             <div class="plain" id="headline-note">
@@ -1626,6 +1641,145 @@ app.get('/', (c) => {
                   </p>
                 </div>
               </div>
+            </div>
+          </section>
+
+          {/* ---------------- DEATHS LEDGER ---------------- */}
+          <section id="deaths">
+            <div class="wrap">
+              <span class="sec__idx">{DEATHS_SECTION.idx}</span>
+              <h2>{DEATHS_SECTION.heading}</h2>
+              <p class="lede">{DEATHS_SECTION.lede}</p>
+              <div class="plain">
+                <b>What this section does not claim</b>
+                <p>{DEATHS_SECTION.noCount}</p>
+              </div>
+
+              <h3 style="margin-top:2.4rem">The ledger, 1965 to today</h3>
+              <p class="caveat">
+                Unit: deaths. Scope: United States. Window: 1965, the year Medicaid and the IMD
+                exclusion began, through the newest year published.
+              </p>
+              <div class="fund__wrap">
+                <table class="fund">
+                  <thead>
+                    <tr>
+                      <th>Line</th>
+                      <th>Deaths since 1965</th>
+                      <th>Type</th>
+                      <th>How it was built</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {DEATHS_LEDGER.map((r) => (
+                      <tr>
+                        <td>{r.line}</td>
+                        <td>
+                          about {r.central.toLocaleString('en-US')}
+                          {r.low !== r.high
+                            ? ` (${r.low.toLocaleString('en-US')} to ${r.high.toLocaleString('en-US')})`
+                            : ''}
+                        </td>
+                        <td>{r.kind.toUpperCase()}</td>
+                        <td>{r.method}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 style="margin-top:2.4rem">
+                Does the theory hold? It depends on who you count as “outside”
+              </h3>
+              <div class="fund__wrap">
+                <table class="fund">
+                  <thead>
+                    <tr>
+                      <th>Who is counted</th>
+                      <th>Outside</th>
+                      <th>Inside</th>
+                      <th>Reading</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {DEATHS_VERDICTS.map((v) => (
+                      <tr>
+                        <td>{v.who}</td>
+                        <td>{v.outside}</td>
+                        <td>{v.inside}</td>
+                        <td>{v.reading}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="why" style="margin-top:2.4rem">
+                <h3>{DEATHS_CAUSATION.heading}</h3>
+                <p>{DEATHS_CAUSATION.premise}</p>
+                <ul class="why__list">
+                  {DEATHS_LIMITS.map((l) => (
+                    <li>{l}</li>
+                  ))}
+                </ul>
+                <div class="why__gap">
+                  <b>What would settle it</b>
+                  <p>{DEATHS_CAUSATION.needed}</p>
+                </div>
+              </div>
+
+              <h3 style="margin-top:2.4rem">Compared with the two world wars</h3>
+              <p style="font-size:16.5px;max-width:68ch">{DEATHS_SECTION.warLine}</p>
+              <p class="caveat">
+                World War I: {WAR_DEATHS.wwi.total.toLocaleString('en-US')} US military deaths (
+                {WAR_DEATHS.wwi.battle.toLocaleString('en-US')} in battle). World War II:{' '}
+                {WAR_DEATHS.wwii.total.toLocaleString('en-US')} (
+                {WAR_DEATHS.wwii.battle.toLocaleString('en-US')} in battle). Combined:{' '}
+                {WAR_DEATHS.combined.toLocaleString('en-US')}. {WAR_DEATHS.sourceName}. Scope:{' '}
+                {WAR_DEATHS.scope}.
+              </p>
+
+              <h3 style="margin-top:2.4rem">The shares used to narrow “outside”</h3>
+              <div class="fund__wrap">
+                <table class="fund">
+                  <thead>
+                    <tr>
+                      <th>Share</th>
+                      <th>Value</th>
+                      <th>Source</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {DEATHS_SHARES.map((s) => (
+                      <tr>
+                        <td>{s.share}</td>
+                        <td>{s.value}</td>
+                        <td>{s.source}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 style="margin-top:2.4rem">Context: serious mental illness, and the street</h3>
+              <div class="cons">
+                {DEATHS_CONTEXT.map((x) => (
+                  <div>
+                    <div class="cons__stat" style="font-size:1.05rem;line-height:1.3">
+                      {x.value}
+                    </div>
+                    <p class="cons__kind">{x.kind}</p>
+                    <p>{x.item}</p>
+                  </div>
+                ))}
+              </div>
+
+              <p class="caveat">
+                {DEATHS_SECTION.footer} Sources are listed in <a href="#sources">Sources</a>.{' '}
+                <a class="why__src" href={DEATHS_REPORT.href} type="application/pdf">
+                  Read the full research report (PDF, 7 pages) →
+                </a>
+              </p>
             </div>
           </section>
 

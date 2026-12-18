@@ -1184,7 +1184,7 @@ describe('the law, moving — timeline events', () => {
 
 describe('the page date', () => {
   it('moved with the new panels, and the data date did not', () => {
-    expect(PAGE_UPDATED).toBe('2026-12-16');
+    expect(PAGE_UPDATED).toBe('2026-12-18');
     expect(RETRIEVED).toBe('2026-08-26');
   });
 });

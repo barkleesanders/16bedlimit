@@ -23,6 +23,7 @@ const BED16_SECTIONS = [
   'history',
   'record',
   'instead',
+  'deaths',
   'bills',
   'medicare',
   'reentry',
@@ -163,7 +164,7 @@ window.WEBMCP_TOOLS = [
   {
     name: 'navigate_to_section',
     description:
-      "Navigate the visitor's browser to a section of this page by its anchor id. Allowed sections: rule, order, scale, waivers, history, record, instead, bills, medicare, reentry, work, debate, levers, act, sources, veteran-resources.",
+      "Navigate the visitor's browser to a section of this page by its anchor id. Allowed sections: rule, order, scale, waivers, history, record, instead, deaths, bills, medicare, reentry, work, debate, levers, act, sources, veteran-resources.",
     webmcpClass: 'action',
     inputSchema: {
       type: 'object',

@@ -108,6 +108,8 @@ a:hover { color: var(--signal); }
 .hero__note-mark:hover { text-decoration: underline; }
 .hero__lede--turn{margin-top:.85rem;font-weight:500;color:var(--ink,oklch(0.235 0.014 260))}
 .hero__lede--turn::before{content:"";display:block;width:34px;height:2px;background:oklch(0.545 0.196 27);margin:0 0 .8rem}
+.hero__lede--war{font-size:clamp(.98rem,2vw,1.12rem);margin-top:.85rem;padding:.75rem .9rem;border-left:3px solid oklch(0.545 0.196 27);background:oklch(0.97 0.006 260);color:var(--ink,oklch(0.235 0.014 260))}
+.hero__lede--war a{font-weight:600}
 .hero__lede { font-size: clamp(1.05rem, 2.4vw, 1.28rem); max-width: 64ch; color: var(--ink-2); margin: 0 0 2rem; }
 
 /* readout panel */
