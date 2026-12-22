@@ -69,4 +69,6 @@ if (failures.length > 0) {
   console.error(failures.join('\n'));
   process.exit(1);
 }
-console.log('observability check passed: errors-only (logs on, invocation logs + traces off), wideEvent wired');
+console.log(
+  'observability check passed: errors-only (logs on, invocation logs + traces off), wideEvent wired',
+);
