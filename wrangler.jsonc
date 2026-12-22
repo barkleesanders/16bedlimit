@@ -11,16 +11,18 @@
   // auto-fix loop. Guarded by `npm run lint:observability`.
   "observability": {
     "enabled": true,
+    "head_sampling_rate": 1,
     "logs": {
       "enabled": true,
-      "invocation_logs": true,
-      "persist": true,
-      "head_sampling_rate": 1
+      "head_sampling_rate": 1,
+      "invocation_logs": false,
+      "persist": true
     },
     "traces": {
-      "enabled": true,
-      "persist": true,
-      "head_sampling_rate": 1
+      "enabled": false
+    },
+    "issues": {
+      "enabled": true
     }
   },
   "ai": { "binding": "AI" },
