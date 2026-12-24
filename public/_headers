@@ -1,0 +1,30 @@
+# Static-asset cache policy (Workers Static Assets _headers; applies only to
+# asset responses, never to Worker-generated HTML/API responses).
+# Platform default is `public, max-age=0, must-revalidate`, which forces a
+# revalidation round-trip for every asset on every repeat visit.
+#
+# Fonts: content is effectively permanent and the filename is the version —
+# a changed font must ship under a new filename. Immutable for a year means
+# repeat visits skip both the 305KB download and the revalidation request.
+# (allo.css/OFL.txt ride along: tiny, and versioned with the font.)
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Icons: non-fingerprinted names, so bounded freshness with a long
+# stale-while-revalidate tail instead of immutable.
+/favicon.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Reports: dated/accountability PDFs. A revised report must not be stranded
+# in browsers for a year, so one day fresh + a week of SWR.
+/reports/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# WebMCP registrar scripts: must track deploys reasonably closely, but a
+# short fresh window + SWR removes the per-visit revalidation.
+/webmcp.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/webmcp-tools.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
