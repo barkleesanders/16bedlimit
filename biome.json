@@ -8,6 +8,7 @@
       "!node_modules",
       "!src/og-image.ts",
       "!public/webmcp.js",
+      "!.strict-baseline.json",
       "!**/__fixtures__",
       "!**/fixtures",
       "!**/__snapshots__",

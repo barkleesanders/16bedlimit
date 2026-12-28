@@ -1,0 +1,57 @@
+{
+  "created": "2026-12-28T11:18:56Z",
+  "schema": "strict-ratchet/1",
+  "tools": {
+    "tsc": {
+      "bin": [
+        "node_modules/.bin/tsc"
+      ],
+      "command": [
+        "node_modules/.bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false",
+        "-p",
+        "tsconfig.json",
+        "--strict",
+        "true",
+        "--strictNullChecks",
+        "true",
+        "--noImplicitAny",
+        "true",
+        "--noUncheckedIndexedAccess",
+        "true",
+        "--exactOptionalPropertyTypes",
+        "true"
+      ],
+      "created": "2026-12-28T11:18:56Z",
+      "exclude": [],
+      "excluded_errors": 0,
+      "files": {},
+      "files_checked": 24,
+      "flags": [
+        "--strict",
+        "--strictNullChecks",
+        "--noImplicitAny",
+        "--noUncheckedIndexedAccess",
+        "--exactOptionalPropertyTypes"
+      ],
+      "history": [],
+      "project": "tsconfig.json",
+      "suppressions": {
+        "files": {
+          "src/deaths.test.ts": 2,
+          "src/distance.test.ts": 3,
+          "src/share-card.test.ts": 2,
+          "src/stt-cache.test.ts": 2
+        },
+        "total": 9
+      },
+      "targets": null,
+      "total": 0,
+      "updated": "2026-12-28T11:18:56Z",
+      "version": "Version 5.9.3"
+    }
+  },
+  "updated": "2026-12-28T11:18:56Z"
+}

@@ -1062,12 +1062,12 @@ describe('the distance-to-repeal rubric', () => {
   });
 
   it('earns the Senate row from a Senate repeal bill, by number prefix', () => {
+    const { cosponsors: _cosponsors, ...base } = BILLS[0] as Bill;
     const senateRepeal: Bill = {
-      ...(BILLS[0] as Bill),
+      ...base,
       number: 'S. 9999',
       slug: 's9999',
       approach: 'Full repeal',
-      cosponsors: undefined,
     };
     const r = computeRepealScore(withBills({}, [senateRepeal]));
     expect(r.score).toBe(30);
