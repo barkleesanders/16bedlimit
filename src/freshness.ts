@@ -187,6 +187,15 @@ export function fingerprint(html: string): string {
 
 async function probeOne(p: SourceProbe, previous?: FreshnessReport): Promise<ProbeResult> {
   const base = { key: p.key, label: p.label, listUrl: p.listUrl, plotted: p.plotted };
+  // change-watch has no dated titles to fall back on: the previous fingerprint
+  // IS the reference point. A failed fetch measures nothing, so it must not
+  // erase that reference either. Carry the last known hash forward on every
+  // failure path (status stays 'unknown'), so the next successful run compares
+  // against it and can still report 'source-changed'. Without this, one bad
+  // week turned the following real change into "First fingerprint recorded".
+  const before =
+    p.mode === 'change-watch' ? previous?.probes.find((r) => r.key === p.key)?.hash : undefined;
+  const carried = before === undefined ? {} : { hash: before };
   try {
     const res = await fetch(p.listUrl, {
       headers: { 'user-agent': '16bedlimit.com data-freshness check (+https://16bedlimit.com)' },
@@ -196,6 +205,7 @@ async function probeOne(p: SourceProbe, previous?: FreshnessReport): Promise<Pro
       return {
         ...base,
         latestSeen: null,
+        ...carried,
         status: 'unknown',
         note: `Could not read the publication list (HTTP ${res.status}). This is a failed check, not a finding.`,
       };
@@ -204,7 +214,6 @@ async function probeOne(p: SourceProbe, previous?: FreshnessReport): Promise<Pro
 
     if (p.mode === 'change-watch') {
       const hash = fingerprint(body);
-      const before = previous?.probes.find((r) => r.key === p.key)?.hash;
       if (before === undefined) {
         return {
           ...base,
@@ -260,6 +269,7 @@ async function probeOne(p: SourceProbe, previous?: FreshnessReport): Promise<Pro
     return {
       ...base,
       latestSeen: null,
+      ...carried,
       status: 'unknown',
       note: `Check failed: ${err instanceof Error ? err.message : 'unknown error'}. Not a finding.`,
     };
