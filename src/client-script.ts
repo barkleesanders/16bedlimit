@@ -64,7 +64,9 @@ function crisisBanner() {
   panel.insertBefore(d, form);
 }
 
-const CRISIS_RE = /\b(suicid|kill myself|end my life|hurt myself|self.?harm|want to die|overdose|crisis right now|emergency)\b/i;
+// Each alternative must reach the end of a word, or the closing \b fails: a
+// bare stem such as "suicid" never matched "suicidal" or "suicide".
+const CRISIS_RE = /\b(suicid\w*|(?:kill|hurt)(?:s|ed|ing)?\s+(?:myself|himself|herself|themself|themselves|yourself)|end(?:s|ed|ing)?\s+(?:my|his|her|their)\s+life|self.?harm(?:s|ed|ing)?|want(?:s|ed|ing)?\s+to\s+die|overdos(?:e|es|ed|ing)|crisis right now|emergency)\b/i;
 
 async function ask(question) {
   if (busy || !question.trim()) return;
