@@ -8,7 +8,7 @@ import { CLIENT_JS } from './client-script';
  */
 function crisisRegex(): RegExp {
   const m = CLIENT_JS.match(/const CRISIS_RE = \/(.+)\/([a-z]*);/);
-  if (!m) throw new Error('CRISIS_RE not found in CLIENT_JS');
+  if (!m?.[1]) throw new Error('CRISIS_RE not found in CLIENT_JS');
   return new RegExp(m[1], m[2]);
 }
 
@@ -60,6 +60,8 @@ describe('CRISIS_RE in the served client script', () => {
     // existing phrases still match
     'I want to die',
     'he wants to die',
+    'I wanted to die last night',
+    'she keeps wanting to die',
     'I am in crisis right now',
     'this is an emergency',
   ])('matches %j', (text) => {
