@@ -1,0 +1,6 @@
+{
+  "counts": {
+    "src/data.ts": 1
+  },
+  "method": "static query sites per query file (ci60/count-queries.py)"
+}
